@@ -1,0 +1,7 @@
+name = "wedding-photo-service"
+compatibility_date = "2026-12-06"
+pages_build_output_dir = "."
+
+[[r2_buckets]]
+binding = "PHOTO_BUCKET"
+bucket_name = "SET_R2_BUCKET_NAME"
