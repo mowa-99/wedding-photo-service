@@ -1,15 +1,8 @@
-# RYUKI & MOEKA — Wedding Photo Archive Prototype
+RYUKI & MOEKA — Menu Screen Stage 1 (corrected)
 
-## 起動方法
-1. `index.html` をダウンロードします。
-2. Chrome / Edge などのブラウザで開きます。
+Open index.html in a modern browser. This build opens directly on the menu screen
+so the design can be reviewed immediately. The login screen remains available
+from the left navigation.
 
-## 操作できる機能
-- ログイン画面：ニックネームと任意のパスワードでモックログイン
-- メニュー：ギャラリー／アップロード画面への遷移
-- 写真一覧：サンプルカード、検索、追加した写真の表示
-- アップロード：ファイル選択・ドラッグ＆ドロップ、複数画像のプレビュー追加、進捗表示
-- 追加した画像はブラウザ内だけで表示し、ギャラリーから保存できます（ページを閉じると消えます）
-
-## 大切な注意
-これは見た目と画面遷移を確認するためのフロントエンド・モックです。認証、サーバー保存、共有、権限、実際の写真アップロードは未実装です。入力したパスワードは認証に使われず、サーバーにも送信されません。実際の結婚パーティーで使う前に、R2等の非公開ストレージとサーバー側認証・権限チェックを実装する必要があります。
+The hero and menu-card images are temporary generated mock visuals, not the
+couple's real wedding photos. Authentication and shared cloud storage are not connected.

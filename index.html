@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RYUKI & MOEKA — Wedding Photo Archive</title>
+<style>
+:root{
+  --ink:#282725; --muted:#85817b; --paper:#f8f6f1; --cream:#efebe3;
+  --line:#ded9cf; --gold:#b79a69; --white:#fffefa; --sage:#8c9180;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;letter-spacing:.02em}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.app-shell{min-height:100vh;display:grid;grid-template-columns:244px 1fr}
+.sidebar{background:#f1eee7;border-right:1px solid var(--line);padding:30px 22px;display:flex;flex-direction:column;min-height:100vh}
+.brand{font-family:Georgia,"Times New Roman",serif;letter-spacing:.13em;font-size:19px;line-height:1.6}
+.brand small{display:block;font-family:Arial,sans-serif;font-size:9px;letter-spacing:.25em;color:var(--muted);margin-top:7px}
+.side-rule{height:1px;background:var(--line);margin:27px 0 24px}
+.nav-label{font-size:9px;letter-spacing:.22em;color:var(--muted);margin:0 0 12px 10px}
+.nav{display:grid;gap:7px}
+.nav button{border:0;background:transparent;color:#68645e;text-align:left;padding:12px 13px;border-radius:3px;font-size:13px;display:flex;align-items:center;gap:12px}
+.nav button .ico{width:18px;text-align:center;font-size:16px}
+.nav button.active,.nav button:hover{background:#e4dfd5;color:var(--ink)}
+.side-bottom{margin-top:auto}
+.side-note{font-size:11px;color:var(--muted);line-height:1.9}
+.side-note span{color:var(--gold)}
+.main{min-width:0}
+.topbar{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5.3%;background:rgba(248,246,241,.88)}
+.breadcrumb{font-size:11px;color:var(--muted);letter-spacing:.08em}
+.profile{display:flex;align-items:center;gap:10px;font-size:11px}
+.avatar{width:29px;height:29px;border-radius:50%;background:#e2d9c9;display:grid;place-items:center;font-family:Georgia,serif;color:#625746}
+.content{max-width:1240px;margin:0 auto;padding:44px 5.3% 64px}
+.screen{display:none;animation:fade .24s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{font-size:9px;letter-spacing:.26em;color:var(--gold);text-transform:uppercase;margin-bottom:13px}
+h1,h2,h3,p{margin-top:0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.015em}
+h1{font-size:clamp(30px,4vw,49px);margin-bottom:13px}
+h2{font-size:29px;margin-bottom:11px}
+.lead{font-size:13px;line-height:1.9;color:#77726b;max-width:600px}
+.heading-row{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:28px}
+.primary{border:1px solid var(--ink);background:var(--ink);color:#fffdf8;padding:12px 19px;font-size:11px;letter-spacing:.09em;transition:.2s}
+.primary:hover{background:#4b4842}
+.secondary{border:1px solid var(--line);background:transparent;color:var(--ink);padding:11px 17px;font-size:11px;letter-spacing:.06em}
+.secondary:hover{border-color:var(--gold);background:#fffdf8}
+.text-btn{border:0;background:transparent;text-decoration:underline;text-underline-offset:4px;color:#777;font-size:11px}
+.hero{position:relative;overflow:hidden;background:#e7e0d5;min-height:335px;display:grid;grid-template-columns:1.05fr .95fr;margin-bottom:26px}
+.hero-copy{padding:43px 42px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.hero-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,4.2vw,58px);line-height:1.18;letter-spacing:.04em;margin:0 0 18px}
+.hero-title span{font-style:italic;color:#8e785a}
+.hero-copy p{font-size:11px;line-height:2;color:#706b64;max-width:330px;margin-bottom:24px}
+.hero-art{position:relative;min-height:300px;background:linear-gradient(135deg,#d8d0c2,#f0ece4 52%,#c7b8a4)}
+.hero-art:before{content:"";position:absolute;width:53%;height:76%;top:12%;left:23%;border-radius:48% 48% 3px 3px;background:linear-gradient(145deg,#f8f4ed,#c7b8a4);box-shadow:inset -15px -3px 25px #b6a68e55}
+.hero-art:after{content:"";position:absolute;width:38%;height:54%;top:24%;left:31%;border-radius:50% 50% 2px 2px;background:linear-gradient(140deg,#fdfbf5,#e3d8c8);opacity:.85}
+.flower{position:absolute;z-index:2;color:#fffaf0;font-size:42px;opacity:.78}
+.flower.one{top:17%;left:18%;transform:rotate(-22deg)}.flower.two{top:47%;right:16%;font-size:30px;transform:rotate(18deg)}.flower.three{bottom:12%;left:25%;font-size:24px}
+.hero-stamp{position:absolute;right:20px;bottom:17px;font-family:Georgia,serif;font-style:italic;font-size:11px;letter-spacing:.15em;color:#756754}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:0 0 38px}
+.stat{padding:20px 22px;background:var(--white);border:1px solid var(--line)}
+.stat small{font-size:9px;letter-spacing:.16em;color:var(--muted);display:block;margin-bottom:10px}
+.stat strong{font-family:Georgia,serif;font-weight:400;font-size:25px}
+.stat em{font-style:normal;font-size:10px;color:var(--muted);margin-left:5px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.section-title h3{font-family:Georgia,serif;font-size:22px;font-weight:400;margin:0}
+.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.photo-card{background:var(--white);border:1px solid var(--line);overflow:hidden}
+.photo-art{height:170px;position:relative;overflow:hidden;background:#d8d0c2}
+.photo-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#28231d33)}
+.art-1{background:linear-gradient(135deg,#d4c7b7,#f4eee3 52%,#b6a38b)}
+.art-2{background:linear-gradient(135deg,#dedbd3,#b9b3a6 50%,#f3ede2)}
+.art-3{background:linear-gradient(135deg,#d9c7bc,#eee4d8 55%,#b5a391)}
+.art-4{background:linear-gradient(135deg,#b8b6a8,#e9e2d6 50%,#d2c1ad)}
+.art-5{background:linear-gradient(135deg,#e9e1d6,#c4b6a4 50%,#f8f2e9)}
+.art-6{background:linear-gradient(135deg,#c8c0b4,#e7ded2 50%,#a99a87)}
+.photo-art .sun{position:absolute;width:95px;height:125px;left:34%;top:16%;border-radius:50% 50% 0 0;background:linear-gradient(120deg,#fffaf0,#c6b7a3);opacity:.8}
+.photo-art .veil{position:absolute;inset:0;background:linear-gradient(115deg,transparent 33%,#fffdf3aa 34%,#fffdf355 48%,transparent 49%)}
+.photo-art .caption{position:absolute;bottom:12px;left:13px;color:#fff;font-family:Georgia,serif;font-style:italic;font-size:13px;z-index:1}
+.photo-info{padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.photo-info strong{font-size:11px;font-weight:500;display:block;margin-bottom:5px}
+.photo-info small{font-size:10px;color:var(--muted)}
+.download{border:1px solid var(--line);background:transparent;width:31px;height:31px;flex-shrink:0}
+.login-wrap{max-width:930px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;min-height:510px;border:1px solid var(--line);background:var(--white)}
+.login-art{background:linear-gradient(145deg,#d7cbbc,#f2ede4 54%,#b6a58e);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:35px}
+.login-art:before{content:"";width:65%;height:75%;border-radius:48% 48% 2px 2px;background:linear-gradient(135deg,#fbf8f0,#c5b39a);box-shadow:0 20px 45px #7b6a5222}
+.login-art .login-mark{position:absolute;left:25px;bottom:25px;color:#fffdf8;font-family:Georgia,serif;font-size:12px;letter-spacing:.2em}
+.login-panel{padding:52px clamp(25px,5vw,57px);display:flex;flex-direction:column;justify-content:center}
+.login-panel h1{font-size:34px}
+.field{display:block;margin:19px 0}
+.field label{font-size:10px;letter-spacing:.12em;color:#77726b;display:block;margin-bottom:9px}
+.field input,.field textarea{width:100%;padding:13px 12px;border:1px solid var(--line);background:#fffefa;outline:none;font-size:12px}
+.field input:focus,.field textarea:focus{border-color:var(--gold)}
+.full{width:100%}
+.form-note{font-size:10px;color:var(--muted);line-height:1.8;margin-top:16px}
+.demo-hint{background:#f3f0e9;padding:12px 13px;font-size:10px;line-height:1.8;color:#716a60;margin-top:17px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.menu-card{background:var(--white);border:1px solid var(--line);padding:26px 22px;min-height:195px;text-align:left;transition:.2s;color:var(--ink)}
+.menu-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.menu-card .menu-icon{font-size:23px;color:var(--gold);margin-bottom:24px}
+.menu-card h3{font-family:Georgia,serif;font-size:21px;font-weight:400;margin-bottom:9px}
+.menu-card p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+.upload-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.8fr);gap:22px}
+.panel{background:var(--white);border:1px solid var(--line);padding:24px}
+.dropzone{border:1px dashed #c8bdac;background:#faf8f3;min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;position:relative}
+.dropzone.dragover{background:#eee7da;border-color:var(--gold)}
+.dropzone input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.dropzone .cloud{font-size:28px;color:var(--gold);margin-bottom:10px}
+.dropzone strong{font-family:Georgia,serif;font-size:18px;font-weight:400;display:block;margin-bottom:8px}
+.dropzone small{font-size:10px;color:var(--muted);line-height:1.8}
+.file-list{margin-top:14px;display:grid;gap:7px}
+.file-row{display:flex;align-items:center;justify-content:space-between;background:#f5f2ec;padding:10px 12px;font-size:11px;gap:10px}
+.file-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-row small{color:var(--muted);white-space:nowrap}
+.progress{height:3px;background:#e3ddd3;margin-top:13px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.checklist{padding:0;list-style:none;margin:17px 0 0;display:grid;gap:14px}
+.checklist li{font-size:11px;color:#716b63;line-height:1.7;display:flex;gap:9px}
+.checklist b{font-weight:400;color:var(--gold)}
+.gallery-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:19px}
+.search{padding:10px 12px;border:1px solid var(--line);background:var(--white);font-size:11px;width:min(230px,100%)}
+.pill{font-size:9px;letter-spacing:.12em;border:1px solid var(--line);padding:6px 9px;color:#777}
+.empty{padding:35px 15px;text-align:center;color:var(--muted);font-size:12px;background:var(--white);border:1px solid var(--line)}
+.toast{position:fixed;right:22px;bottom:22px;background:#302e2a;color:#fff;padding:14px 18px;font-size:12px;box-shadow:0 8px 25px #0002;z-index:10;display:none;max-width:calc(100% - 44px)}
+.mobile-menu{display:none}
+footer{padding:20px 5.3%;border-top:1px solid var(--line);color:#a09a91;font-size:9px;letter-spacing:.13em;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:850px){
+ .app-shell{grid-template-columns:1fr}.sidebar{min-height:0;padding:16px 20px;display:block;border-right:0;border-bottom:1px solid var(--line)}
+ .brand{font-size:15px;display:flex;align-items:center;justify-content:space-between}.brand small{margin:0}
+ .side-rule,.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto;gap:4px;margin-top:12px}.nav button{white-space:nowrap;padding:9px 11px;font-size:11px}
+ .topbar{height:57px;padding:0 20px}.content{padding:30px 20px 45px}.hero{grid-template-columns:1fr}.hero-copy{padding:32px 27px}.hero-art{min-height:210px}.stats{gap:7px}.stat{padding:15px 12px}.stat strong{font-size:21px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.menu-grid{grid-template-columns:1fr}.menu-card{min-height:0}.login-wrap{grid-template-columns:1fr}.login-art{min-height:190px}.login-panel{padding:34px 27px}.upload-layout{grid-template-columns:1fr}.heading-row{align-items:flex-start;flex-direction:column}.photo-art{height:145px}
+}
+@media(max-width:480px){.photo-grid{grid-template-columns:1fr 1fr;gap:9px}.photo-art{height:115px}.photo-info{padding:10px}.photo-info strong{font-size:10px}.photo-info small{font-size:9px}.download{width:27px;height:27px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{display:none}.gallery-toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.hero-copy{padding:27px 22px}.hero-title{font-size:35px}}
+
+/* Lily-inspired wedding botanical details */
+body {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='260' viewBox='0 0 220 260'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M108 250 C108 190 126 145 151 100' stroke='%237f8b70' stroke-width='2.2'/><path d='M116 210 C77 202 60 180 49 151 C83 159 108 180 116 210Z' fill='%23a9b49a' fill-opacity='.58' stroke='%237f8b70' stroke-width='1.2'/><path d='M132 159 C157 146 180 149 198 164 C169 176 148 174 132 159Z' fill='%23a9b49a' fill-opacity='.55' stroke='%237f8b70' stroke-width='1.2'/><path d='M149 104 C126 85 123 61 138 33 C156 53 161 78 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C164 75 188 65 211 76 C198 101 175 112 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C179 104 196 122 196 145 C169 140 151 124 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C132 129 109 136 88 122 C103 101 126 94 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C133 78 139 54 159 37 C173 62 168 86 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M148 105 L149 79 M151 105 L165 84 M149 105 L174 112 M148 105 L127 115' stroke='%23b79a69' stroke-width='1.2'/><circle cx='149' cy='105' r='3' fill='%23b79a69' stroke='none'/><path d='M108 250 C91 231 80 220 65 211' stroke='%237f8b70' stroke-width='1.4'/></g></svg>"), url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='260' viewBox='0 0 220 260'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M108 250 C108 190 126 145 151 100' stroke='%237f8b70' stroke-width='2.2'/><path d='M116 210 C77 202 60 180 49 151 C83 159 108 180 116 210Z' fill='%23a9b49a' fill-opacity='.58' stroke='%237f8b70' stroke-width='1.2'/><path d='M132 159 C157 146 180 149 198 164 C169 176 148 174 132 159Z' fill='%23a9b49a' fill-opacity='.55' stroke='%237f8b70' stroke-width='1.2'/><path d='M149 104 C126 85 123 61 138 33 C156 53 161 78 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C164 75 188 65 211 76 C198 101 175 112 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C179 104 196 122 196 145 C169 140 151 124 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C132 129 109 136 88 122 C103 101 126 94 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C133 78 139 54 159 37 C173 62 168 86 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M148 105 L149 79 M151 105 L165 84 M149 105 L174 112 M148 105 L127 115' stroke='%23b79a69' stroke-width='1.2'/><circle cx='149' cy='105' r='3' fill='%23b79a69' stroke='none'/><path d='M108 250 C91 231 80 220 65 211' stroke='%237f8b70' stroke-width='1.4'/></g></svg>");
+  background-repeat: no-repeat, no-repeat;
+  background-position: left 105px, right 170px;
+  background-size: 118px auto, 92px auto;
+  background-attachment: fixed, fixed;
+}
+.sidebar {position:relative; overflow:hidden}
+.sidebar:after {
+  content:""; position:absolute; left:-38px; bottom:42px; width:128px; height:155px;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='260' viewBox='0 0 220 260'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M108 250 C108 190 126 145 151 100' stroke='%237f8b70' stroke-width='2.2'/><path d='M116 210 C77 202 60 180 49 151 C83 159 108 180 116 210Z' fill='%23a9b49a' fill-opacity='.58' stroke='%237f8b70' stroke-width='1.2'/><path d='M132 159 C157 146 180 149 198 164 C169 176 148 174 132 159Z' fill='%23a9b49a' fill-opacity='.55' stroke='%237f8b70' stroke-width='1.2'/><path d='M149 104 C126 85 123 61 138 33 C156 53 161 78 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C164 75 188 65 211 76 C198 101 175 112 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C179 104 196 122 196 145 C169 140 151 124 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C132 129 109 136 88 122 C103 101 126 94 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C133 78 139 54 159 37 C173 62 168 86 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M148 105 L149 79 M151 105 L165 84 M149 105 L174 112 M148 105 L127 115' stroke='%23b79a69' stroke-width='1.2'/><circle cx='149' cy='105' r='3' fill='%23b79a69' stroke='none'/><path d='M108 250 C91 231 80 220 65 211' stroke='%237f8b70' stroke-width='1.4'/></g></svg>"); background-size:contain; background-repeat:no-repeat;
+  opacity:.78; pointer-events:none;
+}
+.hero-art {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='260' viewBox='0 0 220 260'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M108 250 C108 190 126 145 151 100' stroke='%237f8b70' stroke-width='2.2'/><path d='M116 210 C77 202 60 180 49 151 C83 159 108 180 116 210Z' fill='%23a9b49a' fill-opacity='.58' stroke='%237f8b70' stroke-width='1.2'/><path d='M132 159 C157 146 180 149 198 164 C169 176 148 174 132 159Z' fill='%23a9b49a' fill-opacity='.55' stroke='%237f8b70' stroke-width='1.2'/><path d='M149 104 C126 85 123 61 138 33 C156 53 161 78 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C164 75 188 65 211 76 C198 101 175 112 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C179 104 196 122 196 145 C169 140 151 124 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C132 129 109 136 88 122 C103 101 126 94 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C133 78 139 54 159 37 C173 62 168 86 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M148 105 L149 79 M151 105 L165 84 M149 105 L174 112 M148 105 L127 115' stroke='%23b79a69' stroke-width='1.2'/><circle cx='149' cy='105' r='3' fill='%23b79a69' stroke='none'/><path d='M108 250 C91 231 80 220 65 211' stroke='%237f8b70' stroke-width='1.4'/></g></svg>"), linear-gradient(135deg,#d8d0c2,#f0ece4 52%,#c7b8a4);
+  background-repeat:no-repeat; background-position:right -8px top -8px, center; background-size:130px auto, cover;
+}
+.login-art {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='260' viewBox='0 0 220 260'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M108 250 C108 190 126 145 151 100' stroke='%237f8b70' stroke-width='2.2'/><path d='M116 210 C77 202 60 180 49 151 C83 159 108 180 116 210Z' fill='%23a9b49a' fill-opacity='.58' stroke='%237f8b70' stroke-width='1.2'/><path d='M132 159 C157 146 180 149 198 164 C169 176 148 174 132 159Z' fill='%23a9b49a' fill-opacity='.55' stroke='%237f8b70' stroke-width='1.2'/><path d='M149 104 C126 85 123 61 138 33 C156 53 161 78 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C164 75 188 65 211 76 C198 101 175 112 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C179 104 196 122 196 145 C169 140 151 124 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C132 129 109 136 88 122 C103 101 126 94 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C133 78 139 54 159 37 C173 62 168 86 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M148 105 L149 79 M151 105 L165 84 M149 105 L174 112 M148 105 L127 115' stroke='%23b79a69' stroke-width='1.2'/><circle cx='149' cy='105' r='3' fill='%23b79a69' stroke='none'/><path d='M108 250 C91 231 80 220 65 211' stroke='%237f8b70' stroke-width='1.4'/></g></svg>"), linear-gradient(145deg,#d7cbbc,#f2ede4 54%,#b6a58e);
+  background-repeat:no-repeat; background-position:left -12px top -8px, center; background-size:145px auto, cover;
+}
+.content {position:relative}
+.content:after {
+  content:""; position:absolute; right:2.3%; top:8px; width:78px; height:94px;
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='260' viewBox='0 0 220 260'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M108 250 C108 190 126 145 151 100' stroke='%237f8b70' stroke-width='2.2'/><path d='M116 210 C77 202 60 180 49 151 C83 159 108 180 116 210Z' fill='%23a9b49a' fill-opacity='.58' stroke='%237f8b70' stroke-width='1.2'/><path d='M132 159 C157 146 180 149 198 164 C169 176 148 174 132 159Z' fill='%23a9b49a' fill-opacity='.55' stroke='%237f8b70' stroke-width='1.2'/><path d='M149 104 C126 85 123 61 138 33 C156 53 161 78 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C164 75 188 65 211 76 C198 101 175 112 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C179 104 196 122 196 145 C169 140 151 124 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C132 129 109 136 88 122 C103 101 126 94 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M149 104 C133 78 139 54 159 37 C173 62 168 86 149 104Z' fill='%23fffefa' stroke='%23d4cabb' stroke-width='1.5'/><path d='M148 105 L149 79 M151 105 L165 84 M149 105 L174 112 M148 105 L127 115' stroke='%23b79a69' stroke-width='1.2'/><circle cx='149' cy='105' r='3' fill='%23b79a69' stroke='none'/><path d='M108 250 C91 231 80 220 65 211' stroke='%237f8b70' stroke-width='1.4'/></g></svg>") center/contain no-repeat; opacity:.56; pointer-events:none; z-index:0;
+}
+.screen {position:relative; z-index:1}
+.photo-card:nth-child(3n+1) .photo-art:before {
+  content:"✿"; position:absolute; right:10px; top:6px; z-index:2;
+  font-size:21px; color:#fffdf6; text-shadow:0 1px 5px #786c5940; opacity:.85;
+}
+/* Responsive: touch-friendly navigation and comfortable upload controls */
+button, input {touch-action:manipulation}
+@media(max-width:850px) {
+  body {background-position:left 150px, right 300px; background-size:75px auto, 65px auto}
+  .sidebar:after {left:auto; right:-45px; bottom:-55px; width:92px; height:110px; opacity:.36}
+  .content:after {right:0; top:2px; width:55px; height:67px; opacity:.42}
+  .hero-art {background-size:90px auto, cover}
+  .login-art {background-size:95px auto, cover}
+  .nav {padding-bottom:2px; scrollbar-width:thin}
+  .nav button {min-height:40px}
+  .primary,.secondary {min-height:43px}
+  .dropzone {min-height:175px}
+}
+@media(max-width:480px) {
+  body {background-position:left 190px, right 380px; background-size:54px auto, 48px auto; background-attachment:scroll,scroll}
+  .sidebar:after {display:none}
+  .content:after {width:42px;height:51px;right:-4px;opacity:.3}
+  .brand {gap:8px; flex-wrap:wrap}
+  .brand small {font-size:8px}
+  .nav {margin-left:-2px;margin-right:-2px}
+  .nav button {padding:9px 10px;min-height:42px}
+  .photo-info {align-items:flex-start}
+  .photo-info > div {min-width:0}
+  .photo-info strong {overflow-wrap:anywhere}
+  .file-row {padding:12px 10px}
+  .upload-layout .panel {padding:18px}
+  .login-panel {padding:29px 22px}
+}
+
+
+/* V3: use a real lily photograph instead of drawn/SVG flower decorations */
+body { background-image: none !important; }
+.sidebar::after { display: none !important; }
+.content::after {
+  content: "";
+  position: absolute; z-index: 0; top: 18px; right: 0;
+  width: 126px; height: 158px;
+  background: url("white_lilies_photo.jpg") center / cover no-repeat;
+  opacity: .19; filter: saturate(.84); pointer-events: none;
+  -webkit-mask-image: linear-gradient(135deg, #000 0%, rgba(0,0,0,.75) 45%, transparent 100%);
+  mask-image: linear-gradient(135deg, #000 0%, rgba(0,0,0,.75) 45%, transparent 100%);
+}
+.hero-art {
+  background:
+    linear-gradient(135deg, rgba(234,226,214,.10), rgba(234,226,214,.18)),
+    url("white_lilies_photo.jpg") center 44% / cover no-repeat !important;
+}
+.hero-art::before, .hero-art::after, .hero-art .flower { display: none !important; }
+.hero-art .hero-stamp {
+  color: #6f6252; background: rgba(250,247,240,.55); padding: 7px 10px;
+}
+.login-art {
+  background:
+    linear-gradient(135deg, rgba(241,235,225,.08), rgba(241,235,225,.20)),
+    url("white_lilies_photo.jpg") center 44% / cover no-repeat !important;
+}
+.login-art::before { display: none !important; }
+.login-art .login-mark {
+  color: #fffdf7; text-shadow: 0 1px 12px rgba(47,39,30,.28);
+}
+.photo-card:nth-child(3n+1) .photo-art::before { content: none !important; }
+@media (max-width: 850px) {
+  .content::after { width: 83px; height: 104px; right: 0; top: 8px; opacity: .15; }
+  .hero-art { min-height: 210px; background-position: center 44% !important; }
+}
+@media (max-width: 480px) {
+  .content::after { width: 54px; height: 70px; opacity: .11; }
+  .hero-art { min-height: 175px; }
+}
+
+
+/* LOGIN SCREEN STAGE 1 — large, photorealistic lilies on one side */
+body.login-state .app-shell { grid-template-columns: 1fr; }
+body.login-state .sidebar,
+body.login-state .topbar { display: none; }
+body.login-state .content { max-width: none; padding: 0; min-height: 100vh; display: flex; align-items: stretch; }
+body.login-state #screen-login { width: 100%; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 5vw, 70px); background: #f8f5ef; overflow: hidden; }
+body.login-state #screen-login > .eyebrow { display: none; }
+body.login-state .login-wrap {
+  position: relative;
+  width: min(1120px, 100%);
+  min-height: min(690px, calc(100vh - 48px));
+  margin: auto;
+  grid-template-columns: minmax(0, 1.06fr) minmax(360px, .94fr);
+  border: 1px solid #e4ddd1;
+  box-shadow: 0 22px 70px rgba(78, 64, 45, .08);
+  background: rgba(255,254,250,.96);
+}
+body.login-state .login-art {
+  min-height: 570px;
+  background:
+    linear-gradient(90deg, rgba(37,31,23,.02), rgba(37,31,23,.04)),
+    url("white_lilies_photo.jpg") center center / cover no-repeat !important;
+}
+body.login-state .login-art .login-mark {
+  left: 30px; bottom: 28px;
+  font-size: 10px; letter-spacing: .24em;
+  color: #fffdf8;
+  text-shadow: 0 1px 12px rgba(35, 28, 20, .55);
+}
+body.login-state .login-panel {
+  padding: clamp(34px, 5vw, 68px);
+  position: relative;
+}
+body.login-state .login-panel::before {
+  content: "RYUKI  &  MOEKA";
+  display: block;
+  font: 13px Georgia, "Times New Roman", serif;
+  letter-spacing: .18em;
+  color: #85745a;
+  margin-bottom: 42px;
+}
+body.login-state .login-panel .eyebrow {
+  font-size: 9px; letter-spacing: .25em; margin-bottom: 18px;
+}
+body.login-state .login-panel h1 {
+  font-size: clamp(34px, 3.4vw, 47px);
+  line-height: 1.2; margin-bottom: 20px;
+}
+body.login-state .login-panel h1 i { color: #9b8664; font-weight: 400; }
+body.login-state .login-panel .lead { font-size: 12px; line-height: 2.1; margin-bottom: 28px; }
+body.login-state .login-panel .field { margin: 18px 0; }
+body.login-state .login-panel .field input { min-height: 46px; padding: 14px 13px; background: #fffefa; }
+body.login-state .login-panel .primary {
+  min-height: 48px; border-color: #897858; background: #897858;
+  letter-spacing: .13em; font-size: 10px;
+}
+body.login-state .login-panel .primary:hover { background: #736346; }
+body.login-state .login-panel .demo-hint {
+  border-left: 2px solid #c3b18e; background: #f7f3eb; font-size: 10px; line-height: 1.8;
+}
+body.login-state .login-panel .form-note {
+  margin-top: 25px; font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px; line-height: 2.1; letter-spacing: .04em; color: #82796c;
+}
+body.login-state .content::after { display: none; }
+
+@media (max-width: 760px) {
+  body.login-state #screen-login { padding: 14px; }
+  body.login-state .login-wrap {
+    width: min(520px, 100%); min-height: 0;
+    grid-template-columns: 1fr; grid-template-rows: 210px auto;
+  }
+  body.login-state .login-art { min-height: 210px; background-position: center 43% !important; }
+  body.login-state .login-art .login-mark { left: 18px; bottom: 16px; font-size: 9px; }
+  body.login-state .login-panel { padding: 28px clamp(22px, 7vw, 38px) 30px; }
+  body.login-state .login-panel::before { margin-bottom: 24px; font-size: 12px; }
+  body.login-state .login-panel h1 { font-size: 34px; }
+  body.login-state .login-panel .lead { margin-bottom: 20px; }
+  body.login-state .login-panel .form-note { margin-top: 20px; }
+}
+@media (max-width: 380px) {
+  body.login-state #screen-login { padding: 8px; }
+  body.login-state .login-wrap { grid-template-rows: 165px auto; }
+  body.login-state .login-art { min-height: 165px; }
+  body.login-state .login-panel { padding: 23px 18px 25px; }
+  body.login-state .login-panel h1 { font-size: 31px; }
+}
+
+
+/* MENU SCREEN STAGE 1 — temporary demo imagery */
+#screen-menu .hero {
+  grid-template-columns: minmax(290px, .82fr) minmax(0, 1.6fr);
+  min-height: 350px;
+  background: #f7f3eb;
+  border: 1px solid var(--line);
+}
+#screen-menu .hero-copy { padding: clamp(26px, 4vw, 48px); }
+#screen-menu .hero-copy .eyebrow { line-height: 1.8; }
+#screen-menu .hero-art {
+  min-height: 350px;
+  background: url("menu_couple_demo.jpg") center 42% / cover no-repeat !important;
+}
+#screen-menu .hero-art::before,
+#screen-menu .hero-art::after,
+#screen-menu .hero-art .flower { display: none !important; }
+#screen-menu .hero-stamp {
+  color: #fffdf8;
+  text-shadow: 0 1px 10px rgba(30,24,18,.45);
+  letter-spacing: .12em;
+}
+#screen-menu .menu-grid { gap: 18px; }
+#screen-menu .menu-card {
+  padding: 0 0 22px;
+  overflow: hidden;
+  min-height: 0;
+  background: #fffdfa;
+}
+#screen-menu .menu-card::before {
+  content: "";
+  display: block;
+  height: 130px;
+  margin-bottom: 20px;
+  background-position: center;
+  background-size: cover;
+  border-bottom: 1px solid var(--line);
+}
+#screen-menu .menu-card:nth-child(1)::before { background-image: url("menu_gallery_demo.jpg"); }
+#screen-menu .menu-card:nth-child(2)::before { background-image: url("menu_camera_demo.jpg"); }
+#screen-menu .menu-card:nth-child(3)::before { background-image: url("menu_invitation_demo.jpg"); }
+#screen-menu .menu-card .menu-icon,
+#screen-menu .menu-card h3,
+#screen-menu .menu-card p { margin-left: 22px; margin-right: 22px; }
+#screen-menu .menu-card .menu-icon { margin-bottom: 13px; }
+#screen-menu .menu-card h3 { font-size: 20px; }
+#screen-menu .menu-card p { padding-bottom: 3px; }
+#screen-menu .stats { margin-top: 25px; }
+@media(max-width:760px) {
+  #screen-menu .hero { grid-template-columns: 1fr; }
+  #screen-menu .hero-art { order: -1; min-height: 235px; }
+  #screen-menu .hero-copy { padding: 28px 24px; }
+  #screen-menu .menu-grid { grid-template-columns: 1fr; gap: 12px; }
+  #screen-menu .menu-card {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    padding: 0 14px 15px 0;
+    column-gap: 16px;
+  }
+  #screen-menu .menu-card::before {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 112px;
+    height: 100%;
+    min-height: 128px;
+    margin: 0;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+  #screen-menu .menu-card .menu-icon { grid-column: 2; margin: 16px 0 4px; font-size: 18px; }
+  #screen-menu .menu-card h3 { grid-column: 2; margin: 0 0 5px; font-size: 17px; }
+  #screen-menu .menu-card p { grid-column: 2; margin: 0; font-size: 10px; }
+}
+
+</style>
+</head>
+<body class="login-state">
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">RYUKI <span style="color:var(--gold)">&</span> MOEKA<small>WEDDING PHOTO ARCHIVE</small></div>
+    <div class="side-rule"></div>
+    <div class="nav-label">YOUR ALBUM</div>
+    <nav class="nav">
+      <button data-screen="login"><span class="ico">⌂</span> Login</button>
+      <button data-screen="menu" class="active"><span class="ico">✧</span> Menu</button>
+      <button data-screen="gallery"><span class="ico">▧</span> Photo gallery</button>
+      <button data-screen="upload"><span class="ico">＋</span> Upload photos</button>
+    </nav>
+    <div class="side-bottom">
+      <div class="side-rule"></div>
+      <p class="side-note">A little piece of our day,<br>kept together with you.<br><span>13 DECEMBER 2026</span></p>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumb" id="breadcrumb">YOUR ALBUM / MENU</div>
+      <div class="profile"><span id="profile-name">Guest preview</span><span class="avatar" id="avatar">M</span></div>
+    </header>
+    <div class="content">
+      <section class="screen" id="screen-login">
+        <div class="eyebrow">Private wedding album</div>
+        <div class="login-wrap">
+          <div class="login-art"><div class="login-mark">OUR DAY · OUR MEMORIES</div></div>
+          <div class="login-panel">
+            <div class="eyebrow">Welcome to our album</div>
+            <h1>Stay a little<br><i>longer.</i></h1>
+            <p class="lead">結婚パーティーの思い出を、みんなでひとつのアルバムに。</p>
+            <form id="login-form">
+              <div class="field"><label for="nickname">YOUR NICKNAME</label><input id="nickname" placeholder="ニックネームを入力" required maxlength="30"></div>
+              <div class="field"><label for="password">ALBUM PASSWORD</label><input id="password" type="password" placeholder="合言葉を入力" required></div>
+              <button class="primary full" type="submit">ENTER THE ALBUM　↗</button>
+            </form>
+            <div class="demo-hint">プロトタイプ用：ニックネームと任意のパスワードで入室できます。実際の認証は未接続です。</div>
+            <p class="form-note">RYUKI & MOEKA<br>Thank you for being part of our story.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen active" id="screen-menu">
+        <div class="eyebrow">Welcome back</div>
+        <h1>Our little archive.</h1>
+        <p class="lead">みんなが撮ってくれた写真も、カメラマンの写真も。今日の思い出をここに集めよう。</p>
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">RYUKI & MOEKA · WITH WHITE LILIES</div>
+            <p class="hero-title">A day to<br>remember<span>.</span></p>
+            <p>Thank you for celebrating with us.<br>Every photo holds a little piece of our happiness.</p>
+            <div><button class="primary" data-go="gallery">VIEW THE GALLERY　↗</button></div>
+          </div>
+          <div class="hero-art"><span class="flower one">✿</span><span class="flower two">✿</span><span class="flower three">✧</span><span class="hero-stamp">with love, always</span></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>PHOTOS COLLECTED</small><strong id="photo-count">06</strong><em>photos</em></div>
+          <div class="stat"><small>ALBUM STATUS</small><strong style="font-size:19px">Open</strong><em>for memories</em></div>
+          <div class="stat"><small>OUR WEDDING DAY</small><strong>12.13</strong><em>2026</em></div>
+        </div>
+        <div class="section-title"><h3>Make it part of our story</h3><span class="pill">OUR MEMORIES</span></div>
+        <div class="menu-grid">
+          <button class="menu-card" data-go="gallery"><div class="menu-icon">▧</div><h3>Photo gallery</h3><p>Browse the moments everyone captured.</p></button>
+          <button class="menu-card" data-go="upload"><div class="menu-icon">＋</div><h3>Share your photos</h3><p>Upload your favorite memories to the album.</p></button>
+          <button class="menu-card" data-go="login"><div class="menu-icon">✉</div><h3>Wedding invitation</h3><p>パーティーのご案内を確認できます。</p></button>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-gallery">
+        <div class="heading-row"><div><div class="eyebrow">Captured moments</div><h1>Photo gallery.</h1><p class="lead">小さな瞬間も、大切な思い出。気に入った写真をオリジナル画質で保存できます。</p></div><button class="primary" data-go="upload">＋ UPLOAD PHOTOS</button></div>
+        <div class="gallery-toolbar"><span class="pill" id="gallery-total">06 MEMORIES</span><input class="search" id="search" placeholder="ニックネーム・ファイル名で検索"></div>
+        <div class="photo-grid" id="photo-grid"></div>
+        <p class="form-note">※ サンプル写真はデザイン確認用のプレースホルダーです。アップロードした画像はこのブラウザ内のプレビューにのみ表示されます。</p>
+      </section>
+
+      <section class="screen" id="screen-upload">
+        <div class="eyebrow">Share the moment</div><h1>Upload photos.</h1>
+        <p class="lead" style="margin-bottom:27px">あなたが撮ってくれた一枚が、私たちの宝物になります。</p>
+        <div class="upload-layout">
+          <div class="panel">
+            <div class="field" style="margin-top:0"><label for="upload-nickname">YOUR NICKNAME</label><input id="upload-nickname" placeholder="例：もえかの友だち" maxlength="30"></div>
+            <div class="dropzone" id="dropzone"><input id="file-input" type="file" accept="image/*" multiple><div><div class="cloud">⇧</div><strong>Drop your photos here</strong><small>またはクリックして写真を選択<br>JPG / PNG / HEIC などの画像ファイル</small></div></div>
+            <div id="file-list" class="file-list"></div>
+            <div class="progress"><span id="progress-bar"></span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px"><span id="file-summary" class="form-note" style="margin:0">写真を選択してください</span><button class="primary" id="upload-button" disabled>UPLOAD　↗</button></div>
+          </div>
+          <aside class="panel">
+            <div class="eyebrow">Before you upload</div><h2 style="font-size:23px">A little note.</h2>
+            <ul class="checklist"><li><b>✧</b><span>撮影したままの写真をシェアしてね。</span></li><li><b>✧</b><span>オリジナル画質を保ったまま保存する想定です。</span></li><li><b>✧</b><span>ニックネームは写真一覧に表示されます。</span></li><li><b>✧</b><span>アップロードには少し時間がかかる場合があります。</span></li></ul>
+            <div class="demo-hint">このモックでは画像をサーバーへ送信しません。選択した画像は、このページを開いている間だけプレビュー表示されます。</div>
+          </aside>
+        </div>
+      </section>
+    </div>
+    <footer><span>RYUKI & MOEKA · WEDDING PHOTO ARCHIVE</span><span>MADE WITH LOVE · 2026</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const screens = ["login","menu","gallery","upload"];
+let currentUser = "Guest preview";
+let selectedFiles = [];
+let photos = [
+ {id:1,name:"A quiet moment",nickname:"MOEKA",time:"13 DEC 2026",art:"art-1",kind:"sample"},
+ {id:2,name:"Together, always",nickname:"RYUKI",time:"13 DEC 2026",art:"art-2",kind:"sample"},
+ {id:3,name:"Little details",nickname:"YUI",time:"13 DEC 2026",art:"art-3",kind:"sample"},
+ {id:4,name:"The celebration",nickname:"PHOTO TEAM",time:"13 DEC 2026",art:"art-4",kind:"sample"},
+ {id:5,name:"Golden hour",nickname:"HARUKA",time:"13 DEC 2026",art:"art-5",kind:"sample"},
+ {id:6,name:"Our people",nickname:"KENTA",time:"13 DEC 2026",art:"art-6",kind:"sample"}
+];
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",3000)}
+function go(name){
+ document.body.classList.toggle("login-state", name === "login");
+ screens.forEach(s=>document.getElementById("screen-"+s).classList.toggle("active",s===name));
+ document.querySelectorAll("[data-screen]").forEach(b=>b.classList.toggle("active",b.dataset.screen===name));
+ const labels={login:"WELCOME / LOGIN",menu:"YOUR ALBUM / MENU",gallery:"YOUR ALBUM / PHOTO GALLERY",upload:"YOUR ALBUM / UPLOAD"};
+ document.getElementById("breadcrumb").textContent=labels[name];
+ if(name==="gallery") renderGallery();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.screen)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+document.getElementById("login-form").addEventListener("submit",e=>{
+ e.preventDefault();const nick=document.getElementById("nickname").value.trim();
+ if(!nick){toast("ニックネームを入力してください");return}
+ currentUser=nick;document.getElementById("profile-name").textContent=nick;document.getElementById("avatar").textContent=nick.slice(0,1).toUpperCase();
+ document.getElementById("upload-nickname").value=nick;toast("ようこそ、"+nick+" さん");go("menu");
+});
+function renderGallery(){
+ const grid=document.getElementById("photo-grid");const q=(document.getElementById("search").value||"").toLowerCase();
+ const filtered=photos.filter(p=>(p.name+" "+p.nickname).toLowerCase().includes(q));
+ document.getElementById("gallery-total").textContent=String(filtered.length).padStart(2,"0")+" MEMORIES";
+ document.getElementById("photo-count").textContent=String(photos.length).padStart(2,"0");
+ grid.innerHTML="";
+ if(!filtered.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">該当する写真がありません。</div>';return}
+ filtered.forEach(p=>{
+  const card=document.createElement("article");card.className="photo-card";
+  const art=document.createElement("div");art.className="photo-art "+(p.art||"art-1");
+  if(p.url){art.style.backgroundImage=`url("${p.url}")`;art.style.backgroundSize="cover";art.style.backgroundPosition="center";art.innerHTML=""}
+  else art.innerHTML='<div class="sun"></div><div class="veil"></div><span class="caption">with love</span>';
+  const info=document.createElement("div");info.className="photo-info";
+  const meta=document.createElement("div");const strong=document.createElement("strong");strong.textContent=p.name;
+  const small=document.createElement("small");small.textContent=p.nickname+" · "+p.time;meta.append(strong,small);
+  const dl=document.createElement("button");dl.className="download";dl.title="写真を保存";dl.textContent="↓";
+  dl.addEventListener("click",()=>{if(p.url){const a=document.createElement("a");a.href=p.url;a.download=p.name||"wedding-photo";a.click()}else toast("サンプル画像です。実際のダウンロード機能は未接続です。")});
+  info.append(meta,dl);card.append(art,info);grid.append(card);
+ });
+}
+document.getElementById("search").addEventListener("input",renderGallery);
+const input=document.getElementById("file-input"),zone=document.getElementById("dropzone");
+function formatBytes(n){if(n<1024*1024)return Math.round(n/1024)+" KB";return (n/1024/1024).toFixed(1)+" MB"}
+function updateFiles(files){
+ selectedFiles=[...selectedFiles,...Array.from(files)].filter((f,i,a)=>a.findIndex(x=>x.name===f.name&&x.size===f.size)===i);
+ const list=document.getElementById("file-list");list.innerHTML="";
+ selectedFiles.forEach((f,i)=>{const row=document.createElement("div");row.className="file-row";const name=document.createElement("span");name.textContent=f.name;const size=document.createElement("small");size.textContent=formatBytes(f.size);const rm=document.createElement("button");rm.className="text-btn";rm.textContent="削除";rm.addEventListener("click",()=>{selectedFiles.splice(i,1);updateFiles([])});row.append(name,size,rm);list.append(row)});
+ document.getElementById("file-summary").textContent=selectedFiles.length?selectedFiles.length+" 枚 · "+formatBytes(selectedFiles.reduce((s,f)=>s+f.size,0)):"写真を選択してください";
+ document.getElementById("upload-button").disabled=!selectedFiles.length;
+}
+input.addEventListener("change",e=>updateFiles(e.target.files));
+["dragenter","dragover"].forEach(evt=>zone.addEventListener(evt,e=>{e.preventDefault();zone.classList.add("dragover")}));
+["dragleave","drop"].forEach(evt=>zone.addEventListener(evt,e=>{e.preventDefault();zone.classList.remove("dragover")}));
+zone.addEventListener("drop",e=>updateFiles(e.dataTransfer.files));
+document.getElementById("upload-button").addEventListener("click",async()=>{
+ const nick=document.getElementById("upload-nickname").value.trim();
+ if(!nick){toast("ニックネームを入力してください");document.getElementById("upload-nickname").focus();return}
+ const btn=document.getElementById("upload-button");btn.disabled=true;btn.textContent="UPLOADING…";
+ const bar=document.getElementById("progress-bar");bar.style.width="0%";
+ for(let i=0;i<selectedFiles.length;i++){
+  const file=selectedFiles[i];await new Promise(r=>setTimeout(r,220));
+  const url=URL.createObjectURL(file);
+  photos.unshift({id:Date.now()+i,name:file.name,nickname:nick,time:"JUST NOW",url,art:"art-1",kind:"local"});
+  bar.style.width=Math.round((i+1)/selectedFiles.length*100)+"%";
+ }
+ selectedFiles=[];input.value="";document.getElementById("file-list").innerHTML="";
+ document.getElementById("file-summary").textContent="アップロード完了";btn.textContent="UPLOAD　↗";btn.disabled=true;
+ document.getElementById("photo-count").textContent=String(photos.length).padStart(2,"0");
+ toast("モック上で写真を追加しました！");go("gallery");
+});
+renderGallery();
+</script>
+</body>
+</html>
