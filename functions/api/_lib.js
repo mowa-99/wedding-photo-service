@@ -61,13 +61,12 @@ export async function verifyPassword(password, encoded) {
 }
 
 export async function db(env, path, options = {}) {
-  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) throw new Error("Database is not configured");
+  if (!env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY) throw new Error("Database is not configured");
   const url = env.SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/" + path;
   const response = await fetch(url, {
     ...options,
     headers: {
-      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-      authorization: "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY,
+      apikey: env.SUPABASE_SECRET_KEY,
       "content-type": "application/json",
       ...(options.headers || {}),
     },
