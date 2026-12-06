@@ -423,7 +423,7 @@ body.login-state .content::after { display: none; }
   <main class="main">
     <header class="topbar">
       <div class="breadcrumb" id="breadcrumb">YOUR ALBUM / MENU</div>
-      <div class="profile"><span id="profile-name">Guest preview</span><span class="avatar" id="avatar">M</span></div>
+      <div class="profile"><span id="profile-name">未ログイン</span><span class="avatar" id="avatar">M</span><button class="text-btn" id="logout-button" type="button" hidden>ログアウト</button></div>
     </header>
     <div class="content">
       <section class="screen" id="screen-login">
@@ -435,11 +435,14 @@ body.login-state .content::after { display: none; }
             <h1>Stay a little<br><i>longer.</i></h1>
             <p class="lead">結婚パーティーの思い出を、みんなでひとつのアルバムに。</p>
             <form id="login-form">
-              <div class="field"><label for="nickname">YOUR NICKNAME</label><input id="nickname" placeholder="ニックネームを入力" required maxlength="30"></div>
-              <div class="field"><label for="password">ALBUM PASSWORD</label><input id="password" type="password" placeholder="合言葉を入力" required></div>
-              <button class="primary full" type="submit">ENTER THE ALBUM　↗</button>
+              <div class="field"><label for="login-role">LOGIN TYPE</label><select id="login-role" class="search full"><option value="GUEST_SHARED">ゲスト</option><option value="CAMERAMAN">カメラマン</option><option value="ADMIN">管理者</option></select></div>
+              <div class="field" id="nickname-field"><label for="nickname">YOUR NICKNAME</label><input id="nickname" placeholder="ニックネームを入力" maxlength="30" required></div>
+              <div class="field" id="login-id-field" hidden><label for="login-id">LOGIN ID</label><input id="login-id" autocomplete="username" placeholder="ログインID"></div>
+              <div class="field"><label for="password">ALBUM PASSWORD</label><input id="password" type="password" placeholder="合言葉を入力" autocomplete="current-password" required></div>
+              <p id="login-error" class="form-note" role="alert" aria-live="polite" hidden></p>
+              <button class="primary full" id="login-submit" type="submit">ENTER THE ALBUM　↗</button>
             </form>
-            <div class="demo-hint">プロトタイプ用：ニックネームと任意のパスワードで入室できます。実際の認証は未接続です。</div>
+            <div class="demo-hint">ゲストはニックネームと共通パスワード、カメラマン・管理者は専用IDとパスワードでログインしてください。</div>
             <p class="form-note">RYUKI & MOEKA<br>Thank you for being part of our story.</p>
           </div>
         </div>
@@ -503,7 +506,7 @@ body.login-state .content::after { display: none; }
 <div class="toast" id="toast"></div>
 <script>
 const screens = ["login","menu","gallery","upload"];
-let currentUser = "Guest preview";
+let currentUser = "";\nlet currentRole = "";\nlet isAuthenticated = false;
 let selectedFiles = [];
 let photos = [
  {id:1,name:"A quiet moment",nickname:"MOEKA",time:"13 DEC 2026",art:"art-1",kind:"sample"},
@@ -525,12 +528,64 @@ function go(name){
 }
 document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.screen)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
-document.getElementById("login-form").addEventListener("submit",e=>{
- e.preventDefault();const nick=document.getElementById("nickname").value.trim();
- if(!nick){toast("ニックネームを入力してください");return}
- currentUser=nick;document.getElementById("profile-name").textContent=nick;document.getElementById("avatar").textContent=nick.slice(0,1).toUpperCase();
- document.getElementById("upload-nickname").value=nick;toast("ようこそ、"+nick+" さん");go("menu");
+const roleSelect=document.getElementById("login-role");
+const nicknameField=document.getElementById("nickname-field");
+const loginIdField=document.getElementById("login-id-field");
+const nicknameInput=document.getElementById("nickname");
+const loginIdInput=document.getElementById("login-id");
+const loginError=document.getElementById("login-error");
+function updateLoginFields(){
+ const guest=roleSelect.value==="GUEST_SHARED";
+ nicknameField.hidden=!guest;loginIdField.hidden=guest;
+ nicknameInput.required=guest;loginIdInput.required=!guest;
+}
+roleSelect.addEventListener("change",updateLoginFields);
+updateLoginFields();
+function setSignedIn(user){
+ isAuthenticated=true;currentRole=user.role;currentUser=user.displayName;
+ document.getElementById("profile-name").textContent=currentUser;
+ document.getElementById("avatar").textContent=(currentUser||"M").slice(0,1).toUpperCase();
+ document.getElementById("logout-button").hidden=false;
+ document.getElementById("upload-nickname").value=currentUser;
+}
+async function checkSession(){
+ try{
+  const response=await fetch("/api/auth/me",{credentials:"same-origin",cache:"no-store"});
+  const data=await response.json();
+  if(response.ok&&data.authenticated){setSignedIn(data.user);go("menu");}
+  else{isAuthenticated=false;document.getElementById("logout-button").hidden=true;go("login");}
+ }catch{isAuthenticated=false;go("login");}
+}
+document.getElementById("login-form").addEventListener("submit",async e=>{
+ e.preventDefault();loginError.hidden=true;loginError.textContent="";
+ const role=roleSelect.value;
+ const payload={role,password:document.getElementById("password").value};
+ if(role==="GUEST_SHARED")payload.nickname=nicknameInput.value.trim();
+ else payload.loginId=loginIdInput.value.trim();
+ const button=document.getElementById("login-submit");button.disabled=true;button.textContent="SIGNING IN…";
+ try{
+  const response=await fetch("/api/auth/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const data=await response.json();
+  if(!response.ok||!data.ok)throw new Error(data.error||"ログインできませんでした。");
+  setSignedIn(data.user);document.getElementById("password").value="";loginIdInput.value="";
+  toast("ログインしました");go("menu");
+ }catch(error){loginError.textContent=error.message||"ログインに失敗しました。";loginError.hidden=false;}
+ finally{button.disabled=false;button.textContent="ENTER THE ALBUM　↗";}
 });
+function readCookie(name){return document.cookie.split(";").map(v=>v.trim()).find(v=>v.startsWith(name+"="))?.slice(name.length+1)||"";}
+document.getElementById("logout-button").addEventListener("click",async()=>{
+ try{
+  const csrf=readCookie("wedding_csrf");
+  const response=await fetch("/api/auth/logout",{method:"POST",credentials:"same-origin",headers:{"X-CSRF-Token":csrf}});
+  if(!response.ok)throw new Error("ログアウトできませんでした。");
+  isAuthenticated=false;currentRole="";currentUser="";
+  document.getElementById("profile-name").textContent="未ログイン";
+  document.getElementById("avatar").textContent="M";
+  document.getElementById("logout-button").hidden=true;
+  go("login");toast("ログアウトしました");
+ }catch(error){toast(error.message);}
+});
+
 function renderGallery(){
  const grid=document.getElementById("photo-grid");const q=(document.getElementById("search").value||"").toLowerCase();
  const filtered=photos.filter(p=>(p.name+" "+p.nickname).toLowerCase().includes(q));
