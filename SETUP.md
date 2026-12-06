@@ -6,7 +6,7 @@ The existing HTML/CSS mockup is intentionally retained. This commit adds the fir
 
 1. Create a Supabase project in your account.
 2. Open **SQL Editor** and run `supabase/migrations/001_initial_schema.sql`.
-3. In **Project Settings → API**, copy the Project URL and the service-role key. Never put the service-role key in frontend code or GitHub.
+3. In **Project Settings → API**, copy the Project URL and a Supabase secret key (`sb_secret_...`). Store it only as the Cloudflare Pages secret `SUPABASE_SECRET_KEY`; never put it in frontend code or GitHub.
 
 ## 2. Cloudflare R2
 
@@ -24,7 +24,7 @@ Use a cryptographically random salt of at least 16 bytes and a 32-byte derived k
 
 Required Cloudflare Pages secrets:
 - `SUPABASE_URL`
-- `SUPABASE_SERVICE_ROLE_KEY`
+- `SUPABASE_SECRET_KEY`
 - `GUEST_SHARED_PASSWORD_HASH`
 - `ADMIN_LOGIN_ID`
 - `ADMIN_PASSWORD_HASH`
@@ -35,7 +35,7 @@ The current backend foundation supports guest, admin, and photographer credentia
 
 ## 4. Deployment notes
 
-- Configure `PHOTO_BUCKET` as an R2 binding in Pages → Settings → Functions.
+- Configure `PHOTO_BUCKET` as an R2 bucket binding in the Pages project settings. After changing bindings, trigger or wait for a new deployment.
 - Set secrets as Pages environment variables (Production and Preview separately as appropriate).
 - Ensure HTTPS is enabled. Do not expose the R2 bucket publicly.
 - Use a private Preview environment for testing. Do not share credentials in the repository.
