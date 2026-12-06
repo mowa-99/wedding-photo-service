@@ -401,6 +401,114 @@ body.login-state .content::after { display: none; }
   #screen-menu .menu-card p { grid-column: 2; margin: 0; font-size: 10px; }
 }
 
+
+/* RESPONSIVE REFINEMENT — tablet and mobile */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+.app-shell, .main, .content, .screen { min-width: 0; }
+img, video { max-width: 100%; height: auto; }
+button, input, select, textarea { max-width: 100%; }
+.field select { width: 100%; min-height: 46px; padding: 12px; border: 1px solid var(--line); background: var(--white); color: var(--ink); font-size: 12px; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .app-shell { display: flex; flex-direction: column; }
+  .sidebar { width: 100%; padding: 13px 16px 10px; }
+  .brand { line-height: 1.35; }
+  .brand small { letter-spacing: .16em; }
+  .nav { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .nav button { flex: 0 0 auto; }
+  .main { width: 100%; }
+  .topbar { width: 100%; padding: 0 16px; gap: 12px; }
+  .breadcrumb { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .profile { flex: 0 0 auto; gap: 7px; }
+  .profile #profile-name { max-width: 105px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .content { width: 100%; padding: 25px 16px 36px; }
+  .heading-row { gap: 14px; }
+  .heading-row > .primary { width: 100%; }
+  .hero { min-height: 0; }
+  .hero-copy { min-width: 0; }
+  .hero-art { min-height: 190px; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stat { min-width: 0; padding: 13px 9px; }
+  .stat strong { font-size: clamp(17px, 4vw, 21px); }
+  .stat em { display: block; margin: 4px 0 0; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .upload-layout { grid-template-columns: minmax(0, 1fr); }
+  .upload-layout .panel { min-width: 0; }
+  .dropzone { min-width: 0; }
+  .file-row { min-width: 0; }
+  .file-row span { min-width: 0; }
+  footer { padding: 17px 16px; flex-wrap: wrap; font-size: 8px; line-height: 1.7; }
+}
+@media (max-width: 480px) {
+  .sidebar { padding: 12px 12px 8px; }
+  .brand { font-size: 14px; }
+  .brand small { font-size: 7px; }
+  .nav { gap: 3px; margin-top: 9px; }
+  .nav button { padding: 8px 9px; font-size: 10px; gap: 7px; }
+  .nav button .ico { width: 15px; }
+  .topbar { height: 52px; padding: 0 12px; }
+  .breadcrumb { font-size: 9px; letter-spacing: .04em; }
+  .profile { font-size: 10px; }
+  .avatar { width: 26px; height: 26px; }
+  .content { padding: 22px 12px 30px; }
+  h1 { font-size: clamp(29px, 8vw, 37px); overflow-wrap: anywhere; }
+  h2 { font-size: 25px; }
+  .lead { font-size: 12px; }
+  .heading-row { margin-bottom: 20px; }
+  .heading-row .primary { padding: 12px; }
+  #screen-menu .hero { display: flex; flex-direction: column; }
+  #screen-menu .hero-art { order: 0; min-height: 190px; width: 100%; }
+  #screen-menu .hero-copy { padding: 23px 19px; }
+  #screen-menu .hero-title { font-size: clamp(32px, 9vw, 39px); }
+  .stats { gap: 7px; margin-bottom: 27px; }
+  .stat { padding: 11px 8px; }
+  .stat small { font-size: 7px; letter-spacing: .08em; line-height: 1.5; }
+  .stat strong { font-size: 18px; }
+  .stat em { font-size: 8px; }
+  .section-title { align-items: flex-start; gap: 8px; }
+  .section-title h3 { font-size: 18px; }
+  #screen-menu .menu-card { grid-template-columns: 88px minmax(0, 1fr); column-gap: 12px; padding-right: 11px; }
+  #screen-menu .menu-card::before { width: 88px; min-height: 112px; }
+  #screen-menu .menu-card .menu-icon,
+  #screen-menu .menu-card h3,
+  #screen-menu .menu-card p { margin-left: 0; margin-right: 0; }
+  #screen-menu .menu-card .menu-icon { margin-top: 12px; font-size: 16px; }
+  #screen-menu .menu-card h3 { font-size: 16px; overflow-wrap: anywhere; }
+  #screen-menu .menu-card p { font-size: 9px; line-height: 1.6; }
+  .photo-grid { gap: 8px; }
+  .photo-art { height: clamp(105px, 31vw, 135px); }
+  .photo-info { padding: 9px 8px; gap: 5px; }
+  .photo-info strong { font-size: 9px; }
+  .photo-info small { font-size: 8px; line-height: 1.5; overflow-wrap: anywhere; }
+  .download { width: 26px; height: 26px; }
+  .gallery-toolbar { gap: 10px; }
+  .gallery-toolbar .pill { max-width: 100%; }
+  .search { width: 100%; min-height: 42px; }
+  .panel { padding: 16px; }
+  .dropzone { min-height: 155px; padding: 18px 12px; }
+  .dropzone strong { font-size: 16px; }
+  .file-row { gap: 7px; font-size: 10px; }
+  .file-row small { font-size: 9px; }
+  .primary, .secondary { min-height: 44px; }
+  #screen-upload .panel > div[style*="justify-content:space-between"] { align-items: stretch !important; flex-direction: column; }
+  #upload-button { width: 100%; }
+  .toast { right: 10px; bottom: 10px; max-width: calc(100% - 20px); }
+  footer { gap: 5px 14px; }
+}
+@media (max-width: 360px) {
+  .profile #profile-name { max-width: 72px; }
+  .nav button { padding: 8px 7px; font-size: 9px; }
+  .nav button .ico { display: none; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats .stat:last-child { display: none; }
+  .photo-grid { grid-template-columns: 1fr 1fr; }
+  .login-panel { padding-left: 16px !important; padding-right: 16px !important; }
+}
+
 </style>
 </head>
 <body class="login-state">
