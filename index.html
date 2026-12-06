@@ -509,6 +509,16 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   .login-panel { padding-left: 16px !important; padding-right: 16px !important; }
 }
 
+
+/* AUTH GATE — show only the login experience before authentication */
+body.login-state .sidebar,
+body.login-state .topbar,
+body.login-state footer { display: none !important; }
+body.login-state #screen-menu,
+body.login-state #screen-gallery,
+body.login-state #screen-upload { display: none !important; }
+body.login-state #screen-login { display: flex !important; }
+
 </style>
 </head>
 <body class="login-state">
