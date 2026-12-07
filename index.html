@@ -542,6 +542,39 @@ body.login-state #screen-login { display: flex !important; }
   #screen-menu .hero-copy { padding: 24px 18px; }
 }
 
+
+/* FINAL SCREEN VISIBILITY GUARD: never render inactive screens side by side */
+.screen:not(.active) { display: none !important; }
+.screen.active { display: block; }
+body.login-state #screen-login.active { display: flex !important; }
+body.login-state #screen-menu,
+body.login-state #screen-gallery,
+body.login-state #screen-upload { display: none !important; }
+
+/* Small screens: stack the welcome hero and keep all menu content in viewport */
+@media screen and (max-width: 760px) {
+  #screen-menu .hero {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #screen-menu .hero-art {
+    order: 0 !important;
+    display: block;
+    width: 100% !important;
+    min-height: 210px !important;
+  }
+  #screen-menu .hero-copy {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+  }
+  #screen-menu .stats,
+  #screen-menu .menu-grid { width: 100%; min-width: 0; }
+}
+
 </style>
 </head>
 <body class="login-state">
