@@ -519,6 +519,29 @@ body.login-state #screen-gallery,
 body.login-state #screen-upload { display: none !important; }
 body.login-state #screen-login { display: flex !important; }
 
+
+/* Mobile layout fix: prevent the menu hero from retaining its desktop columns */
+@media (max-width: 760px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .app-shell, .main, .content, #screen-menu { min-width: 0; max-width: 100%; }
+  #screen-menu .hero {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    min-width: 0;
+  }
+  #screen-menu .hero-copy { min-width: 0; padding: 28px 24px; }
+  #screen-menu .hero-art {
+    width: 100%;
+    min-width: 0;
+    min-height: clamp(220px, 62vw, 340px);
+  }
+  #screen-menu .lead { overflow-wrap: anywhere; }
+  #screen-menu .menu-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) {
+  #screen-menu .hero-copy { padding: 24px 18px; }
+}
+
 </style>
 </head>
 <body class="login-state">
@@ -624,7 +647,9 @@ body.login-state #screen-login { display: flex !important; }
 <div class="toast" id="toast"></div>
 <script>
 const screens = ["login","menu","gallery","upload"];
-let currentUser = "";\nlet currentRole = "";\nlet isAuthenticated = false;
+let currentUser = "";
+let currentRole = "";
+let isAuthenticated = false;
 let selectedFiles = [];
 let photos = [
  {id:1,name:"A quiet moment",nickname:"MOEKA",time:"13 DEC 2026",art:"art-1",kind:"sample"},
@@ -755,6 +780,7 @@ document.getElementById("upload-button").addEventListener("click",async()=>{
  toast("モック上で写真を追加しました！");go("gallery");
 });
 renderGallery();
+checkSession();
 </script>
 </body>
 </html>
