@@ -5,3 +5,7 @@ pages_build_output_dir = "."
 [[r2_buckets]]
 binding = "PHOTO_BUCKET"
 bucket_name = "wedding-photo-archive"
+
+[vars]
+ADMIN_LOGIN_ID = "admin"
+CAMERAMAN_LOGIN_ID = "camera"
