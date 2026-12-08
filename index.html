@@ -604,7 +604,7 @@ body.login-state #screen-upload { display: none !important; }
       <div class="profile"><span id="profile-name">未ログイン</span><span class="avatar" id="avatar">M</span><button class="text-btn" id="logout-button" type="button" hidden>ログアウト</button></div>
     </header>
     <div class="content">
-      <section class="screen" id="screen-login">
+      <section class="screen active" id="screen-login">
         <div class="eyebrow">Private wedding album</div>
         <div class="login-wrap">
           <div class="login-art"><div class="login-mark">OUR DAY · OUR MEMORIES</div></div>
@@ -626,7 +626,7 @@ body.login-state #screen-upload { display: none !important; }
         </div>
       </section>
 
-      <section class="screen active" id="screen-menu">
+      <section class="screen" id="screen-menu" hidden>
         <div class="eyebrow">Welcome back</div>
         <h1>Our little archive.</h1>
         <p class="lead">みんなが撮ってくれた写真も、カメラマンの写真も。今日の思い出をここに集めよう。</p>
@@ -652,14 +652,14 @@ body.login-state #screen-upload { display: none !important; }
         </div>
       </section>
 
-      <section class="screen" id="screen-gallery">
+      <section class="screen" id="screen-gallery" hidden>
         <div class="heading-row"><div><div class="eyebrow">Captured moments</div><h1>Photo gallery.</h1><p class="lead">小さな瞬間も、大切な思い出。気に入った写真をオリジナル画質で保存できます。</p></div><button class="primary" data-go="upload">＋ UPLOAD PHOTOS</button></div>
         <div class="gallery-toolbar"><span class="pill" id="gallery-total">06 MEMORIES</span><input class="search" id="search" placeholder="ニックネーム・ファイル名で検索"></div>
         <div class="photo-grid" id="photo-grid"></div>
         <p class="form-note">※ サンプル写真はデザイン確認用のプレースホルダーです。アップロードした画像はこのブラウザ内のプレビューにのみ表示されます。</p>
       </section>
 
-      <section class="screen" id="screen-upload">
+      <section class="screen" id="screen-upload" hidden>
         <div class="eyebrow">Share the moment</div><h1>Upload photos.</h1>
         <p class="lead" style="margin-bottom:27px">あなたが撮ってくれた一枚が、私たちの宝物になります。</p>
         <div class="upload-layout">
