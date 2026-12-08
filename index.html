@@ -575,6 +575,10 @@ body.login-state #screen-upload { display: none !important; }
   #screen-menu .menu-grid { width: 100%; min-width: 0; }
 }
 
+
+/* The hidden attribute must win over high-specificity login layout rules */
+.screen[hidden] { display: none !important; }
+
 </style>
 </head>
 <body class="login-state">
@@ -695,7 +699,11 @@ let photos = [
 function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",3000)}
 function go(name){
  document.body.classList.toggle("login-state", name === "login");
- screens.forEach(s=>document.getElementById("screen-"+s).classList.toggle("active",s===name));
+ screens.forEach(s=>{
+  const section=document.getElementById("screen-"+s);
+  section.classList.toggle("active",s===name);
+  section.hidden=(s!==name);
+ });
  document.querySelectorAll("[data-screen]").forEach(b=>b.classList.toggle("active",b.dataset.screen===name));
  const labels={login:"WELCOME / LOGIN",menu:"YOUR ALBUM / MENU",gallery:"YOUR ALBUM / PHOTO GALLERY",upload:"YOUR ALBUM / UPLOAD"};
  document.getElementById("breadcrumb").textContent=labels[name];
