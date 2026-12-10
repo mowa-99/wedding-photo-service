@@ -45,6 +45,7 @@ export async function onRequestPost({ request, env }) {
     });
     return json({ ok: true, user: { role, displayName } }, 200, { "set-cookie": setSessionCookies(token, csrf) });
   } catch (error) {
+    console.error("[auth/login] failed:", error?.message || error);
     return json({ error: "ログイン処理を完了できませんでした。設定を確認してください。" }, 500);
   }
 }
