@@ -704,14 +704,7 @@ let currentUser = "";
 let currentRole = "";
 let isAuthenticated = false;
 let selectedFiles = [];
-let photos = [
- {id:1,name:"A quiet moment",nickname:"MOEKA",time:"13 DEC 2026",art:"art-1",kind:"sample"},
- {id:2,name:"Together, always",nickname:"RYUKI",time:"13 DEC 2026",art:"art-2",kind:"sample"},
- {id:3,name:"Little details",nickname:"YUI",time:"13 DEC 2026",art:"art-3",kind:"sample"},
- {id:4,name:"The celebration",nickname:"PHOTO TEAM",time:"13 DEC 2026",art:"art-4",kind:"sample"},
- {id:5,name:"Golden hour",nickname:"HARUKA",time:"13 DEC 2026",art:"art-5",kind:"sample"},
- {id:6,name:"Our people",nickname:"KENTA",time:"13 DEC 2026",art:"art-6",kind:"sample"}
-];
+let photos = [];
 function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",3000)}
 function go(name){
  document.body.classList.toggle("login-state", name === "login");
