@@ -750,7 +750,7 @@ document.getElementById("login-form").addEventListener("submit",async e=>{
  try{
   const response=await fetch("/api/auth/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
   const data=await response.json();
-  if(!response.ok||!data.ok)throw new Error(data.error||"ログインできませんでした。");
+  if(!response.ok||!data.ok){const detail=data.diagnostic?`（診断: ${data.diagnostic.stage||"unknown"} / ${data.diagnostic.errorName||"unknown"}）`:"";throw new Error((data.error||"ログインできませんでした。")+detail);}
   setSignedIn(data.user);document.getElementById("password").value="";loginIdInput.value="";
   toast("ログインしました");go("menu");
  }catch(error){loginError.textContent=error.message||"ログインに失敗しました。";loginError.hidden=false;}
