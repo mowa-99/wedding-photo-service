@@ -56,8 +56,10 @@ export async function verifyPassword(password, encoded) {
       ["deriveBits"],
     );
   } catch (error) {
-    error.passwordVerificationStep = "pbkdf2_import_key";
-    throw error;
+    const wrapped = new Error(error?.message || "PBKDF2 import failed");
+    wrapped.name = error?.name || "Error";
+    wrapped.passwordVerificationStep = "pbkdf2_import_key";
+    throw wrapped;
   }
   let bits;
   try {
@@ -67,8 +69,10 @@ export async function verifyPassword(password, encoded) {
       256,
     );
   } catch (error) {
-    error.passwordVerificationStep = "pbkdf2_derive_bits";
-    throw error;
+    const wrapped = new Error(error?.message || "PBKDF2 deriveBits failed");
+    wrapped.name = error?.name || "Error";
+    wrapped.passwordVerificationStep = "pbkdf2_derive_bits";
+    throw wrapped;
   }
   const actual = new Uint8Array(bits);
   const expected = base64ToBytes(expectedText);
