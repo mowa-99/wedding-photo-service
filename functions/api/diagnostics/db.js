@@ -16,7 +16,8 @@ export async function onRequestGet({ env }) {
   }
 
   try {
-    const baseUrl = String(env.SUPABASE_URL).replace(/\\/$/, "");
+    const rawUrl = String(env.SUPABASE_URL);
+    const baseUrl = rawUrl.endsWith("/") ? rawUrl.slice(0, -1) : rawUrl;
     const response = await fetch(
       baseUrl + "/rest/v1/app_sessions?select=id&limit=1",
       {
