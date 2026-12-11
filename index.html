@@ -723,7 +723,7 @@ function go(name){
  document.querySelectorAll("[data-screen]").forEach(b=>b.classList.toggle("active",b.dataset.screen===name));
  const labels={login:"WELCOME / LOGIN",menu:"YOUR ALBUM / MENU",gallery:"YOUR ALBUM / PHOTO GALLERY",upload:"YOUR ALBUM / UPLOAD"};
  document.getElementById("breadcrumb").textContent=labels[name];
- if(name==="gallery") loadPhotos();
+ if(name==="gallery"||name==="menu") loadPhotos();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.screen)));
@@ -836,7 +836,7 @@ document.getElementById("upload-button").addEventListener("click",async()=>{
    const response=await fetch("/api/photos",{method:"POST",credentials:"same-origin",headers:{"X-CSRF-Token":readCookie("wedding_csrf")},body:form});const data=await response.json();
    if(!response.ok)throw new Error(data.error||file.name+" のアップロードに失敗しました。");bar.style.width=Math.round((i+1)/selectedFiles.length*100)+"%";
   }
-  selectedFiles=[];input.value="";document.getElementById("file-list").innerHTML="";document.getElementById("upload-comment").value="";document.getElementById("file-summary").textContent="アップロード完了";toast("写真をアルバムに保存しました！");await loadPhotos();go("gallery");
+  selectedFiles=[];input.value="";document.getElementById("file-list").innerHTML="";document.getElementById("upload-comment").value="";document.getElementById("file-summary").textContent="アップロード完了";toast("写真をアルバムに保存しました！");go("gallery");
  }catch(error){toast(error.message||"アップロードに失敗しました。");}
  finally{btn.textContent="UPLOAD　↗";btn.disabled=!selectedFiles.length;}
 });
