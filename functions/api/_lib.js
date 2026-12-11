@@ -46,12 +46,30 @@ export async function verifyPassword(password, encoded) {
   const [scheme, iterationsText, saltText, expectedText] = encoded.split("$");
   const iterations = Number(iterationsText);
   if (scheme !== "pbkdf2" || !Number.isInteger(iterations) || iterations < 100000 || iterations > 1000000 || !saltText || !expectedText) return false;
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", hash: "SHA-256", salt: base64ToBytes(saltText), iterations },
-    key,
-    256,
-  );
+  let key;
+  try {
+    key = await crypto.subtle.importKey(
+      "raw",
+      new TextEncoder().encode(password),
+      { name: "PBKDF2" },
+      false,
+      ["deriveBits"],
+    );
+  } catch (error) {
+    error.passwordVerificationStep = "pbkdf2_import_key";
+    throw error;
+  }
+  let bits;
+  try {
+    bits = await crypto.subtle.deriveBits(
+      { name: "PBKDF2", hash: { name: "SHA-256" }, salt: base64ToBytes(saltText), iterations },
+      key,
+      256,
+    );
+  } catch (error) {
+    error.passwordVerificationStep = "pbkdf2_derive_bits";
+    throw error;
+  }
   const actual = new Uint8Array(bits);
   const expected = base64ToBytes(expectedText);
   if (actual.length !== expected.length) return false;
