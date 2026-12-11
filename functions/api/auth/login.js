@@ -29,14 +29,39 @@ export async function onRequestPost({ request, env }) {
       valid = loginId === env.CAMERAMAN_LOGIN_ID && await verifyPassword(password, env.CAMERAMAN_PASSWORD_HASH);
       displayName = "CAMERAMAN";
     } else {
-      valid = loginId === env.ADMIN_LOGIN_ID && await verifyPassword(password, env.ADMIN_PASSWORD_HASH);
+      const loginIdMatched = loginId === env.ADMIN_LOGIN_ID;
+      const storedHash = env.ADMIN_PASSWORD_HASH;
+      const hashParts = typeof storedHash === "string" ? storedHash.split("$") : [];
+      const passwordHashFormatValid =
+        hashParts.length === 4 &&
+        hashParts[0] === "pbkdf2" &&
+        hashParts[1] === "100000" &&
+        (() => {
+          try {
+            return atob(hashParts[2]).length === 16 && atob(hashParts[3]).length === 32;
+          } catch {
+            return false;
+          }
+        })();
+      const passwordHashConfigured = Boolean(storedHash);
+      valid = loginIdMatched && await verifyPassword(password, storedHash);
       displayName = "ADMIN";
+      if (!valid) {
+        var adminLoginDiagnostic = {
+          loginIdMatched,
+          passwordHashConfigured,
+          passwordHashFormatValid,
+        };
+      }
     }
 
     stage = "write_failed_login_audit";
     if (!valid) {
       await db(env, "audit_logs", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify([{ actor_role: role, action: "LOGIN_FAILED", target_id: null }]) }).catch(() => {});
-      return json({ error: "ログイン情報が正しくありません。" }, 401);
+      return json({
+        error: "ログイン情報が正しくありません。",
+        ...(role === "ADMIN" ? { diagnostic: adminLoginDiagnostic || null } : {}),
+      }, 401);
     }
 
     stage = "create_session";
