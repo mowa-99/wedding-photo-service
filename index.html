@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RYUKI & MOEKA — Wedding Photo Archive</title>
+<title>Wedding Photo Archive</title>
 <style>
 :root{
   --ink:#282725; --muted:#85817b; --paper:#f8f6f1; --cream:#efebe3;
@@ -271,7 +271,7 @@ body.login-state .login-panel {
   position: relative;
 }
 body.login-state .login-panel::before {
-  content: "RYUKI  &  MOEKA";
+  content: none;
   display: block;
   font: 13px Georgia, "Times New Roman", serif;
   letter-spacing: .18em;
@@ -579,12 +579,28 @@ body.login-state #screen-upload { display: none !important; }
 /* The hidden attribute must win over high-specificity login layout rules */
 .screen[hidden] { display: none !important; }
 
+ 
+#screen-menu .menu-card::before { background-size: contain !important; background-repeat: no-repeat !important; background-position: center !important; background-color: #f4f0e8; }
+.gallery-tabs { display:flex; gap:8px; margin:0 0 18px; border-bottom:1px solid var(--line); }
+.gallery-tab { appearance:none; border:0; border-bottom:2px solid transparent; background:transparent; padding:12px 16px; color:var(--muted); font-size:12px; cursor:pointer; }
+.gallery-tab.active { color:var(--ink); border-bottom-color:var(--gold); }
+.photo-card .photo-art { height:220px; background:#eee9df; }
+.photo-card .photo-art img { width:100%; height:100%; object-fit:cover; display:block; }
+.photo-info { align-items:flex-start; }
+.photo-info .photo-meta { min-width:0; }
+.photo-info .photo-meta strong { margin-bottom:5px; }
+.photo-info .photo-meta small { display:block; overflow-wrap:anywhere; }
+.photo-info .photo-comment { margin-top:7px; font-size:11px; color:#716b63; line-height:1.6; overflow-wrap:anywhere; }
+.menu-card[href] { display:block; text-decoration:none; }
+#upload-comment { width:100%; box-sizing:border-box; padding:13px 12px; border:1px solid var(--line); background:#fffefa; font:inherit; font-size:12px; resize:vertical; }
+@media(max-width:480px) { .photo-card .photo-art { height:145px; } .gallery-tab { flex:1; padding:11px 7px; font-size:11px; } }
+
 </style>
 </head>
 <body class="login-state">
 <div class="app-shell">
   <aside class="sidebar">
-    <div class="brand">RYUKI <span style="color:var(--gold)">&</span> MOEKA<small>WEDDING PHOTO ARCHIVE</small></div>
+    <div class="brand">Wedding Photo Archive</div>
     <div class="side-rule"></div>
     <div class="nav-label">YOUR ALBUM</div>
     <nav class="nav">
@@ -621,7 +637,7 @@ body.login-state #screen-upload { display: none !important; }
               <button class="primary full" id="login-submit" type="submit">ENTER THE ALBUM　↗</button>
             </form>
             <div class="demo-hint">ゲストはニックネームと共通パスワード、カメラマン・管理者は専用IDとパスワードでログインしてください。</div>
-            <p class="form-note">RYUKI & MOEKA<br>Thank you for being part of our story.</p>
+            <p class="form-note">Thank you for being part of our story.</p>
           </div>
         </div>
       </section>
@@ -632,7 +648,7 @@ body.login-state #screen-upload { display: none !important; }
         <p class="lead">みんなが撮ってくれた写真も、カメラマンの写真も。今日の思い出をここに集めよう。</p>
         <div class="hero">
           <div class="hero-copy">
-            <div class="eyebrow">RYUKI & MOEKA · WITH WHITE LILIES</div>
+            <div class="eyebrow">A DAY TO REMEMBER</div>
             <p class="hero-title">A day to<br>remember<span>.</span></p>
             <p>Thank you for celebrating with us.<br>Every photo holds a little piece of our happiness.</p>
             <div><button class="primary" data-go="gallery">VIEW THE GALLERY　↗</button></div>
@@ -648,15 +664,15 @@ body.login-state #screen-upload { display: none !important; }
         <div class="menu-grid">
           <button class="menu-card" data-go="gallery"><div class="menu-icon">▧</div><h3>Photo gallery</h3><p>Browse the moments everyone captured.</p></button>
           <button class="menu-card" data-go="upload"><div class="menu-icon">＋</div><h3>Share your photos</h3><p>Upload your favorite memories to the album.</p></button>
-          <button class="menu-card" data-go="login"><div class="menu-icon">✉</div><h3>Wedding invitation</h3><p>パーティーのご案内を確認できます。</p></button>
+          <a class="menu-card" href="https://weddinginvitation.m-wakita-usg-0921.workers.dev/" target="_blank" rel="noopener noreferrer"><div class="menu-icon">✉</div><h3>Wedding invitation</h3><p>パーティーのご案内を確認できます。</p></a>
         </div>
       </section>
 
       <section class="screen" id="screen-gallery" hidden>
         <div class="heading-row"><div><div class="eyebrow">Captured moments</div><h1>Photo gallery.</h1><p class="lead">小さな瞬間も、大切な思い出。気に入った写真をオリジナル画質で保存できます。</p></div><button class="primary" data-go="upload">＋ UPLOAD PHOTOS</button></div>
-        <div class="gallery-toolbar"><span class="pill" id="gallery-total">06 MEMORIES</span><input class="search" id="search" placeholder="ニックネーム・ファイル名で検索"></div>
+        <div class="gallery-toolbar"><span class="pill" id="gallery-total">00 MEMORIES</span><input class="search" id="search" placeholder="ニックネーム・コメントで検索"></div>
+        <div class="gallery-tabs" role="tablist" aria-label="写真の投稿者"><button type="button" class="gallery-tab active" data-gallery-role="GUEST_SHARED">みんなの写真</button><button type="button" class="gallery-tab" data-gallery-role="CAMERAMAN">カメラマンの写真</button></div>
         <div class="photo-grid" id="photo-grid"></div>
-        <p class="form-note">※ サンプル写真はデザイン確認用のプレースホルダーです。アップロードした画像はこのブラウザ内のプレビューにのみ表示されます。</p>
       </section>
 
       <section class="screen" id="screen-upload" hidden>
@@ -664,8 +680,8 @@ body.login-state #screen-upload { display: none !important; }
         <p class="lead" style="margin-bottom:27px">あなたが撮ってくれた一枚が、私たちの宝物になります。</p>
         <div class="upload-layout">
           <div class="panel">
-            <div class="field" style="margin-top:0"><label for="upload-nickname">YOUR NICKNAME</label><input id="upload-nickname" placeholder="例：もえかの友だち" maxlength="30"></div>
-            <div class="dropzone" id="dropzone"><input id="file-input" type="file" accept="image/*" multiple><div><div class="cloud">⇧</div><strong>Drop your photos here</strong><small>またはクリックして写真を選択<br>JPG / PNG / HEIC などの画像ファイル</small></div></div>
+            <div class="field" id="upload-nickname-field" style="margin-top:0"><label for="upload-nickname">YOUR NICKNAME</label><input id="upload-nickname" placeholder="例：もえかの友だち" maxlength="30"></div><div class="field"><label for="upload-comment">COMMENT（任意）</label><textarea id="upload-comment" rows="3" maxlength="300" placeholder="写真にひとこと添えられます"></textarea></div>
+            <div class="dropzone" id="dropzone"><input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" multiple><div><div class="cloud">⇧</div><strong>Drop your photos here</strong><small>またはクリックして写真を選択<br>JPG / PNG / WebP（1枚25MBまで）</small></div></div>
             <div id="file-list" class="file-list"></div>
             <div class="progress"><span id="progress-bar"></span></div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px"><span id="file-summary" class="form-note" style="margin:0">写真を選択してください</span><button class="primary" id="upload-button" disabled>UPLOAD　↗</button></div>
@@ -673,12 +689,12 @@ body.login-state #screen-upload { display: none !important; }
           <aside class="panel">
             <div class="eyebrow">Before you upload</div><h2 style="font-size:23px">A little note.</h2>
             <ul class="checklist"><li><b>✧</b><span>撮影したままの写真をシェアしてね。</span></li><li><b>✧</b><span>オリジナル画質を保ったまま保存する想定です。</span></li><li><b>✧</b><span>ニックネームは写真一覧に表示されます。</span></li><li><b>✧</b><span>アップロードには少し時間がかかる場合があります。</span></li></ul>
-            <div class="demo-hint">このモックでは画像をサーバーへ送信しません。選択した画像は、このページを開いている間だけプレビュー表示されます。</div>
+            <div class="demo-hint">写真はログインした方だけが見られる専用ストレージに保存されます。元の画質でダウンロードできます。</div>
           </aside>
         </div>
       </section>
     </div>
-    <footer><span>RYUKI & MOEKA · WEDDING PHOTO ARCHIVE</span><span>MADE WITH LOVE · 2026</span></footer>
+    <footer><span>WEDDING PHOTO ARCHIVE</span><span>MADE WITH LOVE · 2026</span></footer>
   </main>
 </div>
 <div class="toast" id="toast"></div>
@@ -707,7 +723,7 @@ function go(name){
  document.querySelectorAll("[data-screen]").forEach(b=>b.classList.toggle("active",b.dataset.screen===name));
  const labels={login:"WELCOME / LOGIN",menu:"YOUR ALBUM / MENU",gallery:"YOUR ALBUM / PHOTO GALLERY",upload:"YOUR ALBUM / UPLOAD"};
  document.getElementById("breadcrumb").textContent=labels[name];
- if(name==="gallery") renderGallery();
+ if(name==="gallery") loadPhotos();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.screen)));
@@ -731,6 +747,7 @@ function setSignedIn(user){
  document.getElementById("avatar").textContent=(currentUser||"M").slice(0,1).toUpperCase();
  document.getElementById("logout-button").hidden=false;
  document.getElementById("upload-nickname").value=currentUser;
+  document.getElementById("upload-nickname-field").hidden=user.role!=="GUEST_SHARED";
 }
 async function checkSession(){
  try{
@@ -770,26 +787,31 @@ document.getElementById("logout-button").addEventListener("click",async()=>{
  }catch(error){toast(error.message);}
 });
 
+let activeGalleryRole="GUEST_SHARED";
+async function loadPhotos(){
+ const grid=document.getElementById("photo-grid");grid.innerHTML='<div class="empty" style="grid-column:1/-1">写真を読み込んでいます…</div>';
+ try{
+  const response=await fetch("/api/photos?limit=100",{credentials:"same-origin",cache:"no-store"});const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"写真一覧を取得できませんでした。");
+  photos=Array.isArray(data.photos)?data.photos:[];renderGallery();document.getElementById("photo-count").textContent=String(photos.length).padStart(2,"0");
+ }catch(error){grid.innerHTML="";const empty=document.createElement("div");empty.className="empty";empty.style.gridColumn="1/-1";empty.textContent=error.message;grid.append(empty);}
+}
 function renderGallery(){
- const grid=document.getElementById("photo-grid");const q=(document.getElementById("search").value||"").toLowerCase();
- const filtered=photos.filter(p=>(p.name+" "+p.nickname).toLowerCase().includes(q));
- document.getElementById("gallery-total").textContent=String(filtered.length).padStart(2,"0")+" MEMORIES";
- document.getElementById("photo-count").textContent=String(photos.length).padStart(2,"0");
- grid.innerHTML="";
- if(!filtered.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">該当する写真がありません。</div>';return}
+ const grid=document.getElementById("photo-grid");const q=(document.getElementById("search").value||"").trim().toLowerCase();
+ const filtered=photos.filter(p=>(activeGalleryRole==="GUEST_SHARED"?p.uploader_role==="GUEST_SHARED":p.uploader_role!=="GUEST_SHARED")&&((p.nickname||"")+" "+(p.comment||"")).toLowerCase().includes(q));
+ document.getElementById("gallery-total").textContent=String(filtered.length).padStart(2,"0")+" MEMORIES";grid.innerHTML="";
+ if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.style.gridColumn="1/-1";empty.textContent="まだ写真がありません。";grid.append(empty);return;}
  filtered.forEach(p=>{
-  const card=document.createElement("article");card.className="photo-card";
-  const art=document.createElement("div");art.className="photo-art "+(p.art||"art-1");
-  if(p.url){art.style.backgroundImage=`url("${p.url}")`;art.style.backgroundSize="cover";art.style.backgroundPosition="center";art.innerHTML=""}
-  else art.innerHTML='<div class="sun"></div><div class="veil"></div><span class="caption">with love</span>';
-  const info=document.createElement("div");info.className="photo-info";
-  const meta=document.createElement("div");const strong=document.createElement("strong");strong.textContent=p.name;
-  const small=document.createElement("small");small.textContent=p.nickname+" · "+p.time;meta.append(strong,small);
-  const dl=document.createElement("button");dl.className="download";dl.title="写真を保存";dl.textContent="↓";
-  dl.addEventListener("click",()=>{if(p.url){const a=document.createElement("a");a.href=p.url;a.download=p.name||"wedding-photo";a.click()}else toast("サンプル画像です。実際のダウンロード機能は未接続です。")});
+  const card=document.createElement("article");card.className="photo-card";const art=document.createElement("div");art.className="photo-art";
+  const img=document.createElement("img");img.src="/api/photos/"+encodeURIComponent(p.id)+"/preview";img.alt="共有された写真";img.loading="lazy";art.append(img);
+  const info=document.createElement("div");info.className="photo-info";const meta=document.createElement("div");meta.className="photo-meta";
+  const who=document.createElement("strong");who.textContent=p.nickname||"ゲスト";const date=document.createElement("small");date.textContent=new Date(p.created_at).toLocaleString("ja-JP",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});meta.append(who,date);
+  if(p.comment){const comment=document.createElement("div");comment.className="photo-comment";comment.textContent=p.comment;meta.append(comment);}
+  const dl=document.createElement("a");dl.className="download";dl.title="写真を保存";dl.setAttribute("aria-label","写真を保存");dl.textContent="↓";dl.href="/api/photos/"+encodeURIComponent(p.id)+"/file";dl.setAttribute("download","");
   info.append(meta,dl);card.append(art,info);grid.append(card);
  });
 }
+document.querySelectorAll("[data-gallery-role]").forEach(tab=>tab.addEventListener("click",()=>{activeGalleryRole=tab.dataset.galleryRole;document.querySelectorAll("[data-gallery-role]").forEach(t=>t.classList.toggle("active",t===tab));renderGallery();}));
 document.getElementById("search").addEventListener("input",renderGallery);
 const input=document.getElementById("file-input"),zone=document.getElementById("dropzone");
 function formatBytes(n){if(n<1024*1024)return Math.round(n/1024)+" KB";return (n/1024/1024).toFixed(1)+" MB"}
@@ -797,8 +819,7 @@ function updateFiles(files){
  selectedFiles=[...selectedFiles,...Array.from(files)].filter((f,i,a)=>a.findIndex(x=>x.name===f.name&&x.size===f.size)===i);
  const list=document.getElementById("file-list");list.innerHTML="";
  selectedFiles.forEach((f,i)=>{const row=document.createElement("div");row.className="file-row";const name=document.createElement("span");name.textContent=f.name;const size=document.createElement("small");size.textContent=formatBytes(f.size);const rm=document.createElement("button");rm.className="text-btn";rm.textContent="削除";rm.addEventListener("click",()=>{selectedFiles.splice(i,1);updateFiles([])});row.append(name,size,rm);list.append(row)});
- document.getElementById("file-summary").textContent=selectedFiles.length?selectedFiles.length+" 枚 · "+formatBytes(selectedFiles.reduce((s,f)=>s+f.size,0)):"写真を選択してください";
- document.getElementById("upload-button").disabled=!selectedFiles.length;
+ document.getElementById("file-summary").textContent=selectedFiles.length?selectedFiles.length+" 枚 · "+formatBytes(selectedFiles.reduce((s,f)=>s+f.size,0)):"写真を選択してください";document.getElementById("upload-button").disabled=!selectedFiles.length;
 }
 input.addEventListener("change",e=>updateFiles(e.target.files));
 ["dragenter","dragover"].forEach(evt=>zone.addEventListener(evt,e=>{e.preventDefault();zone.classList.add("dragover")}));
@@ -806,21 +827,21 @@ input.addEventListener("change",e=>updateFiles(e.target.files));
 zone.addEventListener("drop",e=>updateFiles(e.dataTransfer.files));
 document.getElementById("upload-button").addEventListener("click",async()=>{
  const nick=document.getElementById("upload-nickname").value.trim();
- if(!nick){toast("ニックネームを入力してください");document.getElementById("upload-nickname").focus();return}
- const btn=document.getElementById("upload-button");btn.disabled=true;btn.textContent="UPLOADING…";
- const bar=document.getElementById("progress-bar");bar.style.width="0%";
- for(let i=0;i<selectedFiles.length;i++){
-  const file=selectedFiles[i];await new Promise(r=>setTimeout(r,220));
-  const url=URL.createObjectURL(file);
-  photos.unshift({id:Date.now()+i,name:file.name,nickname:nick,time:"JUST NOW",url,art:"art-1",kind:"local"});
-  bar.style.width=Math.round((i+1)/selectedFiles.length*100)+"%";
- }
- selectedFiles=[];input.value="";document.getElementById("file-list").innerHTML="";
- document.getElementById("file-summary").textContent="アップロード完了";btn.textContent="UPLOAD　↗";btn.disabled=true;
- document.getElementById("photo-count").textContent=String(photos.length).padStart(2,"0");
- toast("モック上で写真を追加しました！");go("gallery");
+ if(currentRole==="GUEST_SHARED"&&!nick){toast("ニックネームを入力してください");document.getElementById("upload-nickname").focus();return;}if(!selectedFiles.length)return;
+ const btn=document.getElementById("upload-button");btn.disabled=true;btn.textContent="UPLOADING…";const bar=document.getElementById("progress-bar");bar.style.width="0%";const comment=document.getElementById("upload-comment").value.trim();
+ try{
+  for(let i=0;i<selectedFiles.length;i++){
+   const file=selectedFiles[i];if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error(file.name+"：JPEG・PNG・WebPのみアップロードできます。");
+   const form=new FormData();form.append("file",file);form.append("nickname",currentRole==="GUEST_SHARED"?nick:currentUser);form.append("comment",comment);
+   const response=await fetch("/api/photos",{method:"POST",credentials:"same-origin",headers:{"X-CSRF-Token":readCookie("wedding_csrf")},body:form});const data=await response.json();
+   if(!response.ok)throw new Error(data.error||file.name+" のアップロードに失敗しました。");bar.style.width=Math.round((i+1)/selectedFiles.length*100)+"%";
+  }
+  selectedFiles=[];input.value="";document.getElementById("file-list").innerHTML="";document.getElementById("upload-comment").value="";document.getElementById("file-summary").textContent="アップロード完了";toast("写真をアルバムに保存しました！");await loadPhotos();go("gallery");
+ }catch(error){toast(error.message||"アップロードに失敗しました。");}
+ finally{btn.textContent="UPLOAD　↗";btn.disabled=!selectedFiles.length;}
 });
-renderGallery();
+
+loadPhotos();
 checkSession();
 </script>
 </body>
