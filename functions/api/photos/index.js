@@ -15,7 +15,7 @@ export async function onRequestGet({ request, env }) {
     const url = new URL(request.url);
     const limit = Math.min(100, Math.max(1, Number(url.searchParams.get("limit")) || 40));
     const offset = Math.max(0, Number(url.searchParams.get("offset")) || 0);
-    const rows = await db(env, "photos?deleted_at=is.null&select=id,nickname,original_filename,file_size_bytes,mime_type,created_at,uploader_role&order=created_at.desc&limit=" + limit + "&offset=" + offset);
+    const rows = await db(env, "photos?deleted_at=is.null&select=id,nickname,comment,original_filename,file_size_bytes,mime_type,created_at,uploader_role&order=created_at.desc&limit=" + limit + "&offset=" + offset);
     return json({ photos: rows });
   } catch {
     return json({ error: "写真一覧を取得できませんでした。" }, 500);
@@ -33,6 +33,7 @@ export async function onRequestPost({ request, env }) {
     const form = await request.formData();
     const file = form.get("file");
     const nickname = String(form.get("nickname") || auth.session.display_name).trim().slice(0, 30);
+    const comment = String(form.get("comment") || "").trim().slice(0, 300);
     if (!(file instanceof File)) return json({ error: "写真ファイルを選択してください。" }, 400);
     if (!ALLOWED_TYPES.has(file.type)) return json({ error: "対応形式はJPEG・PNG・WebPです。HEICは事前にJPEGへ変換してください。" }, 415);
     if (file.size <= 0 || file.size > MAX_FILE_BYTES) return json({ error: "1枚あたり25MB以下の写真を選択してください。" }, 413);
@@ -49,7 +50,7 @@ export async function onRequestPost({ request, env }) {
         method: "POST",
         headers: { Prefer: "return=minimal" },
         body: JSON.stringify([{
-          id, storage_key: key, nickname, original_filename: safeFilename(file.name),
+          id, storage_key: key, nickname, comment: comment || null, original_filename: safeFilename(file.name),
           file_size_bytes: file.size, mime_type: file.type, uploader_role: auth.session.role,
         }]),
       });
