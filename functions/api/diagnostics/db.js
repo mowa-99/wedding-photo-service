@@ -29,12 +29,30 @@ export async function onRequestGet({ env }) {
       },
     );
 
+    const responseText = await response.text();
+    let supabaseError = null;
+    if (!response.ok) {
+      try {
+        const parsed = JSON.parse(responseText);
+        supabaseError = {
+          code: typeof parsed.code === "string" ? parsed.code.slice(0, 100) : null,
+          message: typeof parsed.message === "string" ? parsed.message.slice(0, 300) : null,
+          hint: typeof parsed.hint === "string" ? parsed.hint.slice(0, 200) : null,
+          details: typeof parsed.details === "string" ? parsed.details.slice(0, 200) : null,
+        };
+      } catch {
+        supabaseError = { message: responseText.slice(0, 300) };
+      }
+    }
+
     return json({
       configured: true,
       hasSupabaseUrl: true,
       hasSupabaseSecretKey: true,
       databaseReachable: response.ok,
       supabaseHttpStatus: response.status,
+      supabaseRequestId: response.headers.get("sb-request-id"),
+      supabaseError,
       reason: response.ok ? "ok" : "supabase_rejected_request",
     }, 200);
   } catch {
