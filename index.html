@@ -762,6 +762,18 @@ body.login-state #screen-upload { display: none !important; }
   .login-panel .login-title{font-size:42px}
 }
 
+
+/* MENU ARTWORK — vector illustrations with generous built-in margins */
+#screen-menu .menu-image { background:#f4f0e8; }
+#screen-menu .menu-image .menu-art-svg {
+  display:block; width:100%; height:100%; max-width:100%;
+  object-fit:contain; overflow:visible;
+}
+#screen-menu .menu-image { padding:0; box-sizing:border-box; }
+@media(max-width:760px) {
+  #screen-menu .menu-image .menu-art-svg { width:100%; height:100%; }
+}
+
 </style>
 </head>
 <body class="login-state">
@@ -819,9 +831,9 @@ body.login-state #screen-upload { display: none !important; }
         </div>
         <div class="section-title"><h3>Make it part of our story</h3><span class="pill">OUR MEMORIES</span></div>
         <div class="menu-grid">
-          <button class="menu-card" data-go="gallery"><div class="menu-image"><img src="menu_gallery_demo.jpg" alt=""></div><div class="menu-icon" aria-hidden="true">▧</div><h3>Photo gallery</h3><p>Browse the moments everyone captured.</p></button>
-          <button class="menu-card" data-go="upload"><div class="menu-image"><img src="menu_camera_demo.jpg" alt=""></div><div class="menu-icon" aria-hidden="true">＋</div><h3>Share your photos</h3><p>Upload your favorite memories to the album.</p></button>
-          <a class="menu-card" href="https://weddinginvitation.m-wakita-usg-0921.workers.dev/" target="_blank" rel="noopener noreferrer"><div class="menu-image"><img src="menu_invitation_demo.jpg" alt=""></div><div class="menu-icon" aria-hidden="true">✉</div><h3>Wedding invitation</h3><p>パーティーのご案内を確認できます。</p></a>
+          <button class="menu-card" data-go="gallery"><div class="menu-image"><svg class="menu-art-svg" viewBox="0 0 320 180" role="img" aria-label="写真フレームのイラスト" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#f4f0e8"/><circle cx="160" cy="90" r="68" fill="#ebe3d6"/><circle cx="160" cy="90" r="78" fill="none" stroke="#d8c9b2" stroke-width="1"/><g transform="rotate(-7 160 90)"><rect x="111" y="35" width="98" height="112" rx="3" fill="#fffdf8" stroke="#bda987" stroke-width="2"/><rect x="121" y="45" width="78" height="72" fill="#e8e1d5"/><circle cx="179" cy="62" r="8" fill="#c7ae87"/><path d="M125 107l22-25 15 15 12-12 21 22" fill="none" stroke="#a99576" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M121 127h52" stroke="#d4c6b1" stroke-width="2" stroke-linecap="round"/></g><path d="M75 48l4 9 9 4-9 4-4 9-4-9-9-4 9-4zM244 115l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#c4aa80"/></svg></div><div class="menu-icon" aria-hidden="true">▧</div><h3>Photo gallery</h3><p>Browse the moments everyone captured.</p></button>
+          <button class="menu-card" data-go="upload"><div class="menu-image"><svg class="menu-art-svg" viewBox="0 0 320 180" role="img" aria-label="カメラのイラスト" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#f4f0e8"/><circle cx="160" cy="90" r="68" fill="#ebe3d6"/><circle cx="160" cy="90" r="78" fill="none" stroke="#d8c9b2" stroke-width="1"/><g transform="translate(0 2)"><path d="M105 69h27l10-14h36l10 14h27a9 9 0 0 1 9 9v48a9 9 0 0 1-9 9H105a9 9 0 0 1-9-9V78a9 9 0 0 1 9-9z" fill="#fffdf8" stroke="#a98e67" stroke-width="3" stroke-linejoin="round"/><circle cx="160" cy="100" r="25" fill="#e9dfd0" stroke="#a98e67" stroke-width="4"/><circle cx="160" cy="100" r="14" fill="#c8b18d" stroke="#fffdf8" stroke-width="3"/><rect x="190" y="80" width="17" height="7" rx="3.5" fill="#d4c2a5"/><path d="M110 60l6-8h17l6 8" fill="none" stroke="#c5ad86" stroke-width="2" stroke-linecap="round"/></g><path d="M76 52l4 9 9 4-9 4-4 9-4-9-9-4 9-4zM244 112l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#c4aa80"/></svg></div><div class="menu-icon" aria-hidden="true">＋</div><h3>Share your photos</h3><p>Upload your favorite memories to the album.</p></button>
+          <a class="menu-card" href="https://weddinginvitation.m-wakita-usg-0921.workers.dev/" target="_blank" rel="noopener noreferrer"><div class="menu-image"><svg class="menu-art-svg" viewBox="0 0 320 180" role="img" aria-label="封筒とハートのイラスト" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#f4f0e8"/><circle cx="160" cy="90" r="68" fill="#ebe3d6"/><circle cx="160" cy="90" r="78" fill="none" stroke="#d8c9b2" stroke-width="1"/><g transform="translate(0 4)"><rect x="100" y="58" width="120" height="82" rx="5" fill="#fffdf8" stroke="#a98e67" stroke-width="3"/><path d="M103 64l57 43 57-43M103 136l42-35M217 136l-42-35" fill="none" stroke="#b79e78" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M160 88c-7-10-22-3-18 8 2 7 18 18 18 18s16-11 18-18c4-11-11-18-18-8z" fill="#c9a987" stroke="#fffdf8" stroke-width="2"/></g><path d="M76 48l4 9 9 4-9 4-4 9-4-9-9-4 9-4zM244 115l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#c4aa80"/></svg></div><div class="menu-icon" aria-hidden="true">✉</div><h3>Wedding invitation</h3><p>パーティーのご案内を確認できます。</p></a>
         </div>
       </section>
 
