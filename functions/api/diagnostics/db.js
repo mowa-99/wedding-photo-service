@@ -23,7 +23,8 @@ export async function onRequestGet({ env }) {
     return json({ configured: false, hasSupabaseUrl, hasSupabaseSecretKey, databaseReachable: false, hashChecks, reason: "missing_configuration" }, 200);
   }
 
-  const rawUrl = String(env.SUPABASE_URL);\n  const baseUrl = rawUrl.endsWith("/") ? rawUrl.slice(0, -1) : rawUrl;
+  const rawUrl = String(env.SUPABASE_URL);
+  const baseUrl = rawUrl.endsWith("/") ? rawUrl.slice(0, -1) : rawUrl;
   const headers = { apikey: env.SUPABASE_SECRET_KEY, "content-type": "application/json" };
   const safeError = async (response) => {
     const raw = await response.text();
