@@ -4,7 +4,12 @@ import { json } from "../_lib.js";
 export async function onRequestGet({ env }) {
   const hasSupabaseUrl = Boolean(env.SUPABASE_URL);
   const hasSupabaseSecretKey = Boolean(env.SUPABASE_SECRET_KEY);
-  const hash = (value) => typeof value === "string" && /^pbkdf2\\$\\d{6}\\$[A-Za-z0-9+/]+=*\\$[A-Za-z0-9+/]+=*$/.test(value);
+  const hash = (value) => {
+    if (typeof value !== "string") return false;
+    const parts = value.split("$");
+    const iterations = Number(parts[1]);
+    return parts.length === 4 && parts[0] === "pbkdf2" && Number.isInteger(iterations) && iterations >= 100000 && iterations <= 1000000 && Boolean(parts[2]) && Boolean(parts[3]);
+  };
   const hashChecks = {
     hasAdminPasswordHash: Boolean(env.ADMIN_PASSWORD_HASH),
     adminPasswordHashFormatValid: hash(env.ADMIN_PASSWORD_HASH),
@@ -18,7 +23,7 @@ export async function onRequestGet({ env }) {
     return json({ configured: false, hasSupabaseUrl, hasSupabaseSecretKey, databaseReachable: false, hashChecks, reason: "missing_configuration" }, 200);
   }
 
-  const baseUrl = String(env.SUPABASE_URL).replace(/\\/$/, "");
+  const rawUrl = String(env.SUPABASE_URL);\n  const baseUrl = rawUrl.endsWith("/") ? rawUrl.slice(0, -1) : rawUrl;
   const headers = { apikey: env.SUPABASE_SECRET_KEY, "content-type": "application/json" };
   const safeError = async (response) => {
     const raw = await response.text();
