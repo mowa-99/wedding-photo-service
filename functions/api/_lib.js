@@ -64,7 +64,7 @@ export async function verifyPassword(password, encoded) {
   let bits;
   try {
     bits = await crypto.subtle.deriveBits(
-      { name: "PBKDF2", hash: { name: "SHA-256" }, salt: base64ToBytes(saltText), iterations },
+      { name: "PBKDF2", hash: "SHA-256", salt: base64ToBytes(saltText), iterations },
       key,
       256,
     );
