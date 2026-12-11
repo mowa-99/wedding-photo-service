@@ -691,6 +691,15 @@ body.login-state #screen-upload { display: none !important; }
   margin-left:22px; margin-right:22px;
 }
 
+
+/* Remove the small circular badge embedded at the bottom of the menu thumbnails. */
+#screen-menu .menu-card .menu-image { position:relative !important; overflow:hidden !important; }
+#screen-menu .menu-card .menu-image::after {
+  content:""; position:absolute; z-index:2; left:0; right:0; bottom:0;
+  height:34px; background:#f4f0e8; pointer-events:none;
+}
+#screen-menu .menu-card .menu-image img { object-fit:cover !important; object-position:center top !important; }
+
 </style>
 </head>
 <body class="login-state">
@@ -739,9 +748,6 @@ body.login-state #screen-upload { display: none !important; }
       </section>
 
       <section class="screen" id="screen-menu" hidden>
-        <div class="eyebrow">Welcome back</div>
-        <h1>Our little archive.</h1>
-        <p class="lead">みんなが撮ってくれた写真も、カメラマンの写真も。今日の思い出をここに集めよう。</p>
         <div class="section-title"><h3>Make it part of our story</h3><span class="pill">OUR MEMORIES</span></div>
         <div class="menu-grid">
           <button class="menu-card" data-go="gallery"><div class="menu-image"><img src="menu_gallery_demo.jpg" alt=""></div><h3>Photo gallery</h3><p>Browse the moments everyone captured.</p></button>
