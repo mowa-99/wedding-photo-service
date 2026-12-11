@@ -676,6 +676,21 @@ body.login-state #screen-upload { display: none !important; }
  #screen-menu .section-title h3 { font-size:clamp(17px,4.8vw,21px) !important; line-height:1.35 !important; overflow-wrap:anywhere; }
 }
 
+
+/* Menu cards: no floating round icon badge; artwork stays clean. */
+#screen-menu .menu-card .menu-icon { display:none !important; }
+#screen-menu .menu-card { overflow:hidden !important; }
+#screen-menu .menu-card .menu-image {
+  display:block; width:100%; height:150px; overflow:hidden;
+  margin:0 0 18px; border-bottom:1px solid var(--line);
+}
+#screen-menu .menu-card .menu-image img {
+  display:block; width:100%; height:100%; object-fit:cover; object-position:center;
+}
+#screen-menu .menu-card h3, #screen-menu .menu-card p {
+  margin-left:22px; margin-right:22px;
+}
+
 </style>
 </head>
 <body class="login-state">
@@ -727,48 +742,11 @@ body.login-state #screen-upload { display: none !important; }
         <div class="eyebrow">Welcome back</div>
         <h1>Our little archive.</h1>
         <p class="lead">みんなが撮ってくれた写真も、カメラマンの写真も。今日の思い出をここに集めよう。</p>
-        <div class="menu-welcome">
-          <div class="menu-welcome-copy">
-            <div class="eyebrow">OUR SHARED MEMORIES</div>
-            <p>Thank you for celebrating with us.<br>Let's keep every lovely moment together.</p>
-          </div>
-          <div class="lily-art" aria-label="White lily wedding illustration" role="img">
-            <svg viewBox="0 0 520 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M262 248C258 191 270 140 303 82M260 248C225 196 188 173 143 159M267 246C308 202 348 178 401 168" stroke="#78866d" stroke-width="3"/>
-                <path d="M245 217C203 211 178 188 160 158C204 165 233 187 245 217ZM312 208C342 171 376 158 414 163C382 193 347 207 312 208Z" fill="#aab59b" fill-opacity=".48" stroke="#78866d" stroke-width="2"/>
-                <g transform="translate(302 79)">
-                  <path d="M0 0C-43-12-67-48-47-91C-15-70 1-37 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
-                  <path d="M0 0C-10-48 10-82 52-91C60-50 37-17 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
-                  <path d="M0 0C30-39 68-43 91-9C60 19 27 22 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
-                  <path d="M0 0C48 8 67 39 48 75C10 57-7 29 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
-                  <path d="M0 0C-24 42-59 48-86 18C-61-14-29-23 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
-                  <path d="M0 0L-31-62M0 0L36-65M0 0L69-6M0 0L37 47M0 0L-63 16" stroke="#c6a66f" stroke-width="2"/>
-                  <path d="M-5 0Q-24-4-35-25M4 1Q22-10 31-32" stroke="#e4d6bd" stroke-width="2"/>
-                  <circle r="4" fill="#b99a64" stroke="none"/>
-                </g>
-                <g transform="translate(144 157) scale(.62)">
-                  <path d="M0 0C-43-12-67-48-47-91C-15-70 1-37 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
-                  <path d="M0 0C-10-48 10-82 52-91C60-50 37-17 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
-                  <path d="M0 0C30-39 68-43 91-9C60 19 27 22 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
-                  <path d="M0 0C48 8 67 39 48 75C10 57-7 29 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
-                  <path d="M0 0C-24 42-59 48-86 18C-61-14-29-23 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
-                  <circle r="4" fill="#b99a64" stroke="none"/>
-                </g>
-              </g>
-            </svg>
-          </div>
-        </div>
-        <div class="stats">
-          <div class="stat"><small>PHOTOS COLLECTED</small><strong id="photo-count">00</strong><em>photos</em></div>
-          <div class="stat"><small>ALBUM STATUS</small><strong style="font-size:19px">Open</strong><em>for memories</em></div>
-          <div class="stat"><small>OUR WEDDING DAY</small><strong>12.13</strong><em>2026</em></div>
-        </div>
         <div class="section-title"><h3>Make it part of our story</h3><span class="pill">OUR MEMORIES</span></div>
         <div class="menu-grid">
-          <button class="menu-card" data-go="gallery"><div class="menu-image"><img src="menu_gallery_demo.jpg" alt=""></div><div class="menu-icon">▧</div><h3>Photo gallery</h3><p>Browse the moments everyone captured.</p></button>
-          <button class="menu-card" data-go="upload"><div class="menu-image"><img src="menu_camera_demo.jpg" alt=""></div><div class="menu-icon">＋</div><h3>Share your photos</h3><p>Upload your favorite memories to the album.</p></button>
-          <a class="menu-card" href="https://weddinginvitation.m-wakita-usg-0921.workers.dev/" target="_blank" rel="noopener noreferrer"><div class="menu-image"><img src="menu_invitation_demo.jpg" alt=""></div><div class="menu-icon">✉</div><h3>Wedding invitation</h3><p>パーティーのご案内を確認できます。</p></a>
+          <button class="menu-card" data-go="gallery"><div class="menu-image"><img src="menu_gallery_demo.jpg" alt=""></div><h3>Photo gallery</h3><p>Browse the moments everyone captured.</p></button>
+          <button class="menu-card" data-go="upload"><div class="menu-image"><img src="menu_camera_demo.jpg" alt=""></div><h3>Share your photos</h3><p>Upload your favorite memories to the album.</p></button>
+          <a class="menu-card" href="https://weddinginvitation.m-wakita-usg-0921.workers.dev/" target="_blank" rel="noopener noreferrer"><div class="menu-image"><img src="menu_invitation_demo.jpg" alt=""></div><h3>Wedding invitation</h3><p>パーティーのご案内を確認できます。</p></a>
         </div>
       </section>
 
