@@ -596,19 +596,48 @@ body.login-state #screen-upload { display: none !important; }
 @media(max-width:480px) { .photo-card .photo-art { height:145px; } .gallery-tab { flex:1; padding:11px 7px; font-size:11px; } }
 
 
-/* Keep the complete original artwork visible without stretching or cropping. */
-#screen-menu .menu-card::before {
-  background-size: contain !important;
-  background-repeat: no-repeat !important;
-  background-position: center center !important;
+
+
+/* Simplified menu header and complete lily artwork */
+#screen-menu .menu-welcome {
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+  min-height:178px; margin:0 0 26px; padding:24px 30px;
+  background:#f2eee6; border:1px solid var(--line);
 }
-@media (max-width: 760px) {
+#screen-menu .menu-welcome-copy { flex:1; }
+#screen-menu .menu-welcome-copy .eyebrow { margin-bottom:12px; }
+#screen-menu .menu-welcome-copy p { margin:0; color:#716b63; font-size:12px; line-height:2; }
+#screen-menu .lily-art { width:min(48%,440px); height:150px; flex:0 0 auto; display:flex; align-items:center; justify-content:center; }
+#screen-menu .lily-art svg { display:block; width:100%; height:100%; }
+#screen-menu .menu-grid { margin-top:0; }
+#screen-menu .menu-card { overflow:visible !important; }
+#screen-menu .menu-card::before {
+  height:180px !important; min-height:180px !important;
+  margin-bottom:16px !important;
+  background-size:100% auto !important;
+  background-repeat:no-repeat !important;
+  background-position:center top !important;
+  background-color:#f4f0e8;
+}
+@media(max-width:760px) {
+  #screen-menu .menu-welcome { min-height:0; padding:18px 18px; gap:10px; }
+  #screen-menu .menu-welcome-copy p { font-size:10px; }
+  #screen-menu .lily-art { width:44%; height:120px; }
+  #screen-menu .menu-card { min-height:174px !important; grid-template-rows:1fr auto auto !important; }
   #screen-menu .menu-card::before {
-    height: 100% !important;
-    min-height: 128px !important;
-    background-size: contain !important;
-    background-position: center center !important;
+    height:100% !important; min-height:174px !important;
+    width:112px !important; margin:0 !important;
+    background-size:100% auto !important;
+    background-position:center top !important;
+    border-right:1px solid var(--line) !important;
   }
+}
+@media(max-width:480px) {
+  #screen-menu .menu-welcome { padding:14px; }
+  #screen-menu .menu-welcome-copy .eyebrow { font-size:8px; letter-spacing:.16em; }
+  #screen-menu .lily-art { height:100px; width:42%; }
+  #screen-menu .menu-card { min-height:164px !important; }
+  #screen-menu .menu-card::before { min-height:164px !important; width:88px !important; }
 }
 
 </style>
@@ -662,17 +691,40 @@ body.login-state #screen-upload { display: none !important; }
         <div class="eyebrow">Welcome back</div>
         <h1>Our little archive.</h1>
         <p class="lead">みんなが撮ってくれた写真も、カメラマンの写真も。今日の思い出をここに集めよう。</p>
-        <div class="hero">
-          <div class="hero-copy">
-            <div class="eyebrow">A DAY TO REMEMBER</div>
-            <p class="hero-title">A day to<br>remember<span>.</span></p>
-            <p>Thank you for celebrating with us.<br>Every photo holds a little piece of our happiness.</p>
-            <div><button class="primary" data-go="gallery">VIEW THE GALLERY　↗</button></div>
+        <div class="menu-welcome">
+          <div class="menu-welcome-copy">
+            <div class="eyebrow">OUR SHARED MEMORIES</div>
+            <p>Thank you for celebrating with us.<br>Let's keep every lovely moment together.</p>
           </div>
-          <div class="hero-art"><span class="flower one">✿</span><span class="flower two">✿</span><span class="flower three">✧</span><span class="hero-stamp">with love, always</span></div>
+          <div class="lily-art" aria-label="White lily wedding illustration" role="img">
+            <svg viewBox="0 0 520 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M262 248C258 191 270 140 303 82M260 248C225 196 188 173 143 159M267 246C308 202 348 178 401 168" stroke="#78866d" stroke-width="3"/>
+                <path d="M245 217C203 211 178 188 160 158C204 165 233 187 245 217ZM312 208C342 171 376 158 414 163C382 193 347 207 312 208Z" fill="#aab59b" fill-opacity=".48" stroke="#78866d" stroke-width="2"/>
+                <g transform="translate(302 79)">
+                  <path d="M0 0C-43-12-67-48-47-91C-15-70 1-37 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
+                  <path d="M0 0C-10-48 10-82 52-91C60-50 37-17 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
+                  <path d="M0 0C30-39 68-43 91-9C60 19 27 22 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
+                  <path d="M0 0C48 8 67 39 48 75C10 57-7 29 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
+                  <path d="M0 0C-24 42-59 48-86 18C-61-14-29-23 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
+                  <path d="M0 0L-31-62M0 0L36-65M0 0L69-6M0 0L37 47M0 0L-63 16" stroke="#c6a66f" stroke-width="2"/>
+                  <path d="M-5 0Q-24-4-35-25M4 1Q22-10 31-32" stroke="#e4d6bd" stroke-width="2"/>
+                  <circle r="4" fill="#b99a64" stroke="none"/>
+                </g>
+                <g transform="translate(144 157) scale(.62)">
+                  <path d="M0 0C-43-12-67-48-47-91C-15-70 1-37 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
+                  <path d="M0 0C-10-48 10-82 52-91C60-50 37-17 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
+                  <path d="M0 0C30-39 68-43 91-9C60 19 27 22 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
+                  <path d="M0 0C48 8 67 39 48 75C10 57-7 29 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
+                  <path d="M0 0C-24 42-59 48-86 18C-61-14-29-23 0 0Z" fill="#fffefa" stroke="#d6cdbf" stroke-width="2"/>
+                  <circle r="4" fill="#b99a64" stroke="none"/>
+                </g>
+              </g>
+            </svg>
+          </div>
         </div>
         <div class="stats">
-          <div class="stat"><small>PHOTOS COLLECTED</small><strong id="photo-count">06</strong><em>photos</em></div>
+          <div class="stat"><small>PHOTOS COLLECTED</small><strong id="photo-count">00</strong><em>photos</em></div>
           <div class="stat"><small>ALBUM STATUS</small><strong style="font-size:19px">Open</strong><em>for memories</em></div>
           <div class="stat"><small>OUR WEDDING DAY</small><strong>12.13</strong><em>2026</em></div>
         </div>
