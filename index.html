@@ -595,6 +595,31 @@ body.login-state #screen-upload { display: none !important; }
 #upload-comment { width:100%; box-sizing:border-box; padding:13px 12px; border:1px solid var(--line); background:#fffefa; font:inherit; font-size:12px; resize:vertical; }
 @media(max-width:480px) { .photo-card .photo-art { height:145px; } .gallery-tab { flex:1; padding:11px 7px; font-size:11px; } }
 
+
+/* Keep the complete menu artwork visible on narrow screens, including its bottom icon. */
+@media (max-width: 760px) {
+  #screen-menu .menu-card::before {
+    min-height: 150px !important;
+    height: 150px !important;
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    overflow: visible;
+  }
+  #screen-menu .menu-card {
+    grid-template-rows: 150px auto auto !important;
+    align-items: start;
+  }
+}
+@media (max-width: 480px) {
+  #screen-menu .menu-card::before {
+    min-height: 140px !important;
+    height: 140px !important;
+  }
+  #screen-menu .menu-card {
+    grid-template-rows: 140px auto auto !important;
+  }
+}
+
 </style>
 </head>
 <body class="login-state">
