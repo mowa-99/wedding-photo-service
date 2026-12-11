@@ -677,27 +677,58 @@ body.login-state #screen-upload { display: none !important; }
 }
 
 
-/* Menu cards: no floating round icon badge; artwork stays clean. */
-#screen-menu .menu-card .menu-icon { display:none !important; }
-#screen-menu .menu-card { overflow:hidden !important; }
+
+/* Menu artwork: preserve the original image composition and its symbols. */
+#screen-menu .menu-card {
+  display:flex !important; flex-direction:column !important;
+  width:100% !important; min-width:0 !important; max-width:100% !important;
+  padding:0 0 20px !important; overflow:visible !important;
+}
+#screen-menu .menu-card::before { content:none !important; display:none !important; }
 #screen-menu .menu-card .menu-image {
-  display:block; width:100%; height:150px; overflow:hidden;
-  margin:0 0 18px; border-bottom:1px solid var(--line);
+  width:100% !important; height:158px !important; min-height:0 !important;
+  display:flex !important; align-items:center !important; justify-content:center !important;
+  overflow:visible !important; margin:0 0 15px !important;
+  background:#f4f0e8; border-bottom:1px solid var(--line);
 }
 #screen-menu .menu-card .menu-image img {
-  display:block; width:100%; height:100%; object-fit:cover; object-position:center;
+  display:block !important; width:100% !important; height:100% !important;
+  max-width:100% !important; object-fit:contain !important; object-position:center !important;
+}
+#screen-menu .menu-card .menu-icon {
+  display:block !important; margin:0 20px 10px !important;
+  font-size:23px !important; line-height:1.2 !important; color:var(--gold) !important;
 }
 #screen-menu .menu-card h3, #screen-menu .menu-card p {
-  margin-left:22px; margin-right:22px;
+  margin-left:20px !important; margin-right:20px !important;
 }
-
-
-/* Restore original thumbnail alignment and the complete artwork at the bottom. */
-#screen-menu .menu-card .menu-image { overflow:visible !important; }
-#screen-menu .menu-card .menu-image::after { content:none !important; display:none !important; }
-#screen-menu .menu-card .menu-image img {
-  object-fit:contain !important;
-  object-position:center center !important;
+@media(max-width:760px) {
+  #screen-menu .menu-grid { grid-template-columns:minmax(0,1fr) !important; }
+  #screen-menu .menu-card {
+    display:grid !important; grid-template-columns:112px minmax(0,1fr) !important;
+    grid-template-rows:auto auto 1fr !important; column-gap:14px !important;
+    padding:0 14px 14px 0 !important; align-items:start !important;
+  }
+  #screen-menu .menu-card .menu-image {
+    grid-column:1 !important; grid-row:1 / span 3 !important;
+    width:112px !important; height:100% !important; min-height:140px !important;
+    margin:0 !important; border-bottom:0 !important; border-right:1px solid var(--line);
+  }
+  #screen-menu .menu-card .menu-image img {
+    width:100% !important; height:100% !important; object-fit:contain !important;
+  }
+  #screen-menu .menu-card .menu-icon {
+    grid-column:2 !important; grid-row:1 !important;
+    margin:13px 0 7px !important; font-size:20px !important;
+  }
+  #screen-menu .menu-card h3 {
+    grid-column:2 !important; grid-row:2 !important;
+    margin:0 0 7px !important; font-size:17px !important;
+  }
+  #screen-menu .menu-card p {
+    grid-column:2 !important; grid-row:3 !important;
+    margin:0 !important; font-size:10px !important;
+  }
 }
 
 </style>
@@ -757,9 +788,9 @@ body.login-state #screen-upload { display: none !important; }
         </div>
         <div class="section-title"><h3>Make it part of our story</h3><span class="pill">OUR MEMORIES</span></div>
         <div class="menu-grid">
-          <button class="menu-card" data-go="gallery"><div class="menu-image"><img src="menu_gallery_demo.jpg" alt=""></div><h3>Photo gallery</h3><p>Browse the moments everyone captured.</p></button>
-          <button class="menu-card" data-go="upload"><div class="menu-image"><img src="menu_camera_demo.jpg" alt=""></div><h3>Share your photos</h3><p>Upload your favorite memories to the album.</p></button>
-          <a class="menu-card" href="https://weddinginvitation.m-wakita-usg-0921.workers.dev/" target="_blank" rel="noopener noreferrer"><div class="menu-image"><img src="menu_invitation_demo.jpg" alt=""></div><h3>Wedding invitation</h3><p>パーティーのご案内を確認できます。</p></a>
+          <button class="menu-card" data-go="gallery"><div class="menu-image"><img src="menu_gallery_demo.jpg" alt=""></div><div class="menu-icon" aria-hidden="true">▧</div><h3>Photo gallery</h3><p>Browse the moments everyone captured.</p></button>
+          <button class="menu-card" data-go="upload"><div class="menu-image"><img src="menu_camera_demo.jpg" alt=""></div><div class="menu-icon" aria-hidden="true">＋</div><h3>Share your photos</h3><p>Upload your favorite memories to the album.</p></button>
+          <a class="menu-card" href="https://weddinginvitation.m-wakita-usg-0921.workers.dev/" target="_blank" rel="noopener noreferrer"><div class="menu-image"><img src="menu_invitation_demo.jpg" alt=""></div><div class="menu-icon" aria-hidden="true">✉</div><h3>Wedding invitation</h3><p>パーティーのご案内を確認できます。</p></a>
         </div>
       </section>
 
@@ -922,7 +953,7 @@ document.getElementById("upload-button").addEventListener("click",async()=>{
    const file=selectedFiles[i];if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error(file.name+"：JPEG・PNG・WebPのみアップロードできます。");
    const form=new FormData();form.append("file",file);form.append("nickname",currentRole==="GUEST_SHARED"?nick:currentUser);form.append("comment",comment);
    const response=await fetch("/api/photos",{method:"POST",credentials:"same-origin",headers:{"X-CSRF-Token":readCookie("wedding_csrf")},body:form});const data=await response.json();
-   if(!response.ok)throw new Error(data.error||file.name+" のアップロードに失敗しました。");bar.style.width=Math.round((i+1)/selectedFiles.length*100)+"%";
+   if(!response.ok){const detail=data.diagnostic?.stage?`（${data.diagnostic.stage}: ${data.diagnostic.message||"詳細なし"}）`:"";throw new Error((data.error||file.name+" のアップロードに失敗しました。")+detail);}bar.style.width=Math.round((i+1)/selectedFiles.length*100)+"%";
   }
   selectedFiles=[];input.value="";document.getElementById("file-list").innerHTML="";document.getElementById("upload-comment").value="";document.getElementById("file-summary").textContent="アップロード完了";toast("写真をアルバムに保存しました！");go("gallery");
  }catch(error){toast(error.message||"アップロードに失敗しました。");}
