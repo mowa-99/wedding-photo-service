@@ -1,4 +1,4 @@
-import { json } from "../../_lib.js";
+import { json } from "../_lib.js";
 
 // Temporary, read-only diagnostic endpoint. It never returns secret values or database rows.
 export async function onRequestGet({ env }) {
