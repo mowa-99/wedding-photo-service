@@ -23,13 +23,18 @@ export async function onRequestGet({ request, env }) {
 }
 
 export async function onRequestPost({ request, env }) {
+  let stage = "require_session";
   try {
     const auth = await requireSession(request, env);
     if (auth.error) return auth.error;
-    if (!checkCsrf(request)) return json({ error: "リクエストを確認できませんでした。" }, 403);
+    stage = "check_csrf";
+    if (!checkCsrf(request)) return json({ error: "リクエストを確認できませんでした。（CSRF確認）" }, 403);
+    stage = "check_album";
     if (!await albumIsOpen(env)) return json({ error: "このアルバムは現在クローズしています。" }, 403);
+    stage = "check_storage";
     if (!env.PHOTO_BUCKET) return json({ error: "写真ストレージが設定されていません。" }, 503);
 
+    stage = "read_form";
     const form = await request.formData();
     const file = form.get("file");
     const nickname = String(form.get("nickname") || auth.session.display_name).trim().slice(0, 30);
@@ -39,6 +44,7 @@ export async function onRequestPost({ request, env }) {
     if (file.size <= 0 || file.size > MAX_FILE_BYTES) return json({ error: "1枚あたり25MB以下の写真を選択してください。" }, 413);
     if (!nickname) return json({ error: "ニックネームを入力してください。" }, 400);
 
+    stage = "save_file_to_r2";
     const id = crypto.randomUUID();
     const key = "photos/" + new Date().toISOString().slice(0, 10) + "/" + id;
     await env.PHOTO_BUCKET.put(key, file.stream(), {
@@ -46,6 +52,7 @@ export async function onRequestPost({ request, env }) {
       customMetadata: { originalFilename: safeFilename(file.name) },
     });
     try {
+      stage = "save_photo_record";
       await db(env, "photos", {
         method: "POST",
         headers: { Prefer: "return=minimal" },
@@ -59,7 +66,8 @@ export async function onRequestPost({ request, env }) {
       throw error;
     }
     return json({ ok: true, id }, 201);
-  } catch {
-    return json({ error: "アップロードに失敗しました。ファイルサイズと接続を確認してください。" }, 500);
+  } catch (error) {
+    console.error("[photos/upload] failed at " + stage + ":", error?.message || error);
+    return json({ error: "アップロードに失敗しました。", diagnostic: { stage, message: String(error?.message || "unknown").slice(0, 220) } }, 500);
   }
 }
