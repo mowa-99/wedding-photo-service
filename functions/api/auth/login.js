@@ -52,6 +52,6 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true, user: { role, displayName } }, 200, { "set-cookie": setSessionCookies(token, csrf) });
   } catch (error) {
     console.error("[auth/login] failed at " + stage + ":", error?.message || error);
-    return json({ error: "ログイン処理を完了できませんでした。", diagnostic: { stage, errorName: error?.name || "Error" } }, 500);
+    return json({ error: "ログイン処理を完了できませんでした。", diagnostic: { stage, step: error?.passwordVerificationStep || null, errorName: error?.name || "Error" } }, 500);
   }
 }
