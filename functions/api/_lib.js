@@ -45,7 +45,7 @@ export async function verifyPassword(password, encoded) {
   if (!encoded || typeof encoded !== "string") return false;
   const [scheme, iterationsText, saltText, expectedText] = encoded.split("$");
   const iterations = Number(iterationsText);
-  if (scheme !== "pbkdf2" || !Number.isInteger(iterations) || iterations < 100000 || iterations > 1000000 || !saltText || !expectedText) return false;
+  if (scheme !== "pbkdf2" || !Number.isInteger(iterations) || iterations < 100000 || iterations > 100000 || !saltText || !expectedText) return false;
   let key;
   try {
     key = await crypto.subtle.importKey(
