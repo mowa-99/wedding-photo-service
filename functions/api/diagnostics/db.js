@@ -1,0 +1,48 @@
+import { json } from "../../_lib.js";
+
+// Temporary, read-only diagnostic endpoint. It never returns secret values or database rows.
+export async function onRequestGet({ env }) {
+  const hasSupabaseUrl = Boolean(env.SUPABASE_URL);
+  const hasSupabaseSecretKey = Boolean(env.SUPABASE_SECRET_KEY);
+
+  if (!hasSupabaseUrl || !hasSupabaseSecretKey) {
+    return json({
+      configured: false,
+      hasSupabaseUrl,
+      hasSupabaseSecretKey,
+      databaseReachable: false,
+      reason: "missing_configuration",
+    }, 200);
+  }
+
+  try {
+    const baseUrl = String(env.SUPABASE_URL).replace(/\\/$/, "");
+    const response = await fetch(
+      baseUrl + "/rest/v1/app_sessions?select=id&limit=1",
+      {
+        method: "GET",
+        headers: {
+          apikey: env.SUPABASE_SECRET_KEY,
+          "content-type": "application/json",
+        },
+      },
+    );
+
+    return json({
+      configured: true,
+      hasSupabaseUrl: true,
+      hasSupabaseSecretKey: true,
+      databaseReachable: response.ok,
+      supabaseHttpStatus: response.status,
+      reason: response.ok ? "ok" : "supabase_rejected_request",
+    }, 200);
+  } catch {
+    return json({
+      configured: true,
+      hasSupabaseUrl: true,
+      hasSupabaseSecretKey: true,
+      databaseReachable: false,
+      reason: "network_error",
+    }, 200);
+  }
+}
