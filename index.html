@@ -731,6 +731,37 @@ body.login-state #screen-upload { display: none !important; }
   }
 }
 
+
+/* Login hero: refined editorial typography and the couple's photograph */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap');
+.login-panel .login-title{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:400;
+  font-size:clamp(38px,4.2vw,52px);
+  line-height:1.06;
+  letter-spacing:.025em;
+  color:#302b27;
+  margin:0 0 18px;
+}
+.login-art{
+  background-image:linear-gradient(0deg,rgba(43,34,28,.08),rgba(43,34,28,.02)),url("login-hero.jpg");
+  background-size:cover;
+  background-position:center center;
+}
+.login-art:before{display:none}
+.login-art .login-mark{
+  left:25px;bottom:24px;
+  padding:8px 11px;
+  background:rgba(40,35,30,.24);
+  color:#fffefa;
+  text-shadow:0 1px 8px #0005;
+  letter-spacing:.22em;
+}
+@media(max-width:850px){
+  .login-art{min-height:220px;background-position:center 43%}
+  .login-panel .login-title{font-size:42px}
+}
+
 </style>
 </head>
 <body class="login-state">
@@ -762,7 +793,7 @@ body.login-state #screen-upload { display: none !important; }
           <div class="login-art"><div class="login-mark">OUR DAY · OUR MEMORIES</div></div>
           <div class="login-panel">
             <div class="eyebrow">Welcome to our album</div>
-            <h1>Stay a little<br><i>longer.</i></h1>
+            <h1 class="login-title">Wedding Photo<br>Archive</h1>
             <p class="lead">結婚パーティーの思い出を、みんなでひとつのアルバムに。</p>
             <form id="login-form">
               <div class="field"><label for="login-role">LOGIN TYPE</label><select id="login-role" class="search full"><option value="GUEST_SHARED">ゲスト</option><option value="CAMERAMAN">カメラマン</option><option value="ADMIN">管理者</option></select></div>
