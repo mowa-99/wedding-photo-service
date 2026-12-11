@@ -7,8 +7,10 @@ function randomToken(bytes = 32) {
 }
 
 export async function onRequestPost({ request, env }) {
+  let stage = "read_request";
   try {
     const body = await request.json();
+    stage = "validate_input";
     const role = String(body.role || "GUEST_SHARED").toUpperCase();
     const password = String(body.password || "");
     const nickname = String(body.nickname || "").trim().slice(0, 30);
@@ -17,6 +19,7 @@ export async function onRequestPost({ request, env }) {
     if (!password || password.length > 256) return json({ error: "パスワードを確認してください。" }, 400);
     if (!["GUEST_SHARED", "CAMERAMAN", "ADMIN"].includes(role)) return json({ error: "ログイン区分が正しくありません。" }, 400);
 
+    stage = "verify_password";
     let valid = false;
     let displayName = nickname;
     if (role === "GUEST_SHARED") {
@@ -30,11 +33,13 @@ export async function onRequestPost({ request, env }) {
       displayName = "ADMIN";
     }
 
+    stage = "write_failed_login_audit";
     if (!valid) {
       await db(env, "audit_logs", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify([{ actor_role: role, action: "LOGIN_FAILED", target_id: null }]) }).catch(() => {});
       return json({ error: "ログイン情報が正しくありません。" }, 401);
     }
 
+    stage = "create_session";
     const token = randomToken();
     const csrf = randomToken(24);
     const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
@@ -43,9 +48,10 @@ export async function onRequestPost({ request, env }) {
       headers: { Prefer: "return=minimal" },
       body: JSON.stringify([{ session_hash: await sha256(token), role, display_name: displayName, expires_at: expiresAt }]),
     });
+    stage = "return_success";
     return json({ ok: true, user: { role, displayName } }, 200, { "set-cookie": setSessionCookies(token, csrf) });
   } catch (error) {
-    console.error("[auth/login] failed:", error?.message || error);
-    return json({ error: "ログイン処理を完了できませんでした。設定を確認してください。" }, 500);
+    console.error("[auth/login] failed at " + stage + ":", error?.message || error);
+    return json({ error: "ログイン処理を完了できませんでした。", diagnostic: { stage, errorName: error?.name || "Error" } }, 500);
   }
 }
