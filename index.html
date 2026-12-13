@@ -953,9 +953,17 @@ let activeGalleryRole="GUEST_SHARED";
 async function loadPhotos(){
  const grid=document.getElementById("photo-grid");grid.innerHTML='<div class="empty" style="grid-column:1/-1">写真を読み込んでいます…</div>';
  try{
-  const response=await fetch("/api/photos?limit=100",{credentials:"same-origin",cache:"no-store"});const data=await response.json();
-  if(!response.ok)throw new Error(data.error||"写真一覧を取得できませんでした。");
-  photos=Array.isArray(data.photos)?data.photos:[];renderGallery();document.getElementById("photo-count").textContent=String(photos.length).padStart(2,"0");
+  const pageSize=100;const allPhotos=[];let offset=0;
+  while(true){
+   const response=await fetch("/api/photos?limit="+pageSize+"&offset="+offset,{credentials:"same-origin",cache:"no-store"});
+   const data=await response.json();
+   if(!response.ok)throw new Error(data.error||"写真一覧を取得できませんでした。");
+   const page=Array.isArray(data.photos)?data.photos:[];
+   allPhotos.push(...page);
+   if(page.length<pageSize)break;
+   offset+=pageSize;
+  }
+  photos=allPhotos;renderGallery();document.getElementById("photo-count").textContent=String(photos.length).padStart(2,"0");
  }catch(error){grid.innerHTML="";const empty=document.createElement("div");empty.className="empty";empty.style.gridColumn="1/-1";empty.textContent=error.message;grid.append(empty);}
 }
 function renderGallery(){
