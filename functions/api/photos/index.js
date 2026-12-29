@@ -93,7 +93,7 @@ export async function onRequestPost({ request, env }) {
     if (!nickname) return json({ error: "ニックネームを入力してください。" }, 400);
 
     stage = "read_capture_time";
-    const capturedAt = auth.session.role === "GUEST_SHARED" ? null : await readCapturedAt(file);
+    const capturedAt = auth.session.role === "GUEST_SHARED" ? null : await readCapturedAt(file).catch(() => null);
 
     stage = "save_file_to_r2";
     const id = crypto.randomUUID();
