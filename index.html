@@ -973,6 +973,7 @@ async function loadPhotos(){
 function renderGallery(){
  const grid=document.getElementById("photo-grid");const pager=document.getElementById("gallery-pagination");const q=(document.getElementById("search").value||"").trim().toLowerCase();
  const filtered=photos.filter(p=>(activeGalleryRole==="GUEST_SHARED"?p.uploader_role==="GUEST_SHARED":p.uploader_role!=="GUEST_SHARED")&&((p.nickname||"")+" "+(p.comment||"")).toLowerCase().includes(q));
+ if(activeGalleryRole!=="GUEST_SHARED")filtered.sort((a,b)=>new Date(a.captured_at||a.created_at)-new Date(b.captured_at||b.created_at));
  document.getElementById("gallery-total").textContent=String(filtered.length).padStart(2,"0")+" MEMORIES";
  const pageCount=Math.max(1,Math.ceil(filtered.length/galleryPageSize));galleryPage=Math.min(galleryPage,pageCount);
  const start=(galleryPage-1)*galleryPageSize;const pageItems=filtered.slice(start,start+galleryPageSize);
@@ -983,7 +984,7 @@ function renderGallery(){
   const card=document.createElement("article");card.className="photo-card";const art=document.createElement("div");art.className="photo-art";
   const img=document.createElement("img");img.src="/api/photos/"+encodeURIComponent(p.id)+"/preview";img.alt="共有された写真";img.loading="lazy";art.append(img);
   const info=document.createElement("div");info.className="photo-info";const meta=document.createElement("div");meta.className="photo-meta";
-  const who=document.createElement("strong");who.textContent=p.nickname||"ゲスト";const date=document.createElement("small");date.textContent=new Date(p.created_at).toLocaleString("ja-JP",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});meta.append(who,date);
+  const who=document.createElement("strong");who.textContent=p.nickname||"ゲスト";const date=document.createElement("small");date.textContent=new Date(activeGalleryRole!=="GUEST_SHARED"?(p.captured_at||p.created_at):p.created_at).toLocaleString("ja-JP",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});meta.append(who,date);
   if(p.comment){const comment=document.createElement("div");comment.className="photo-comment";comment.textContent=p.comment;meta.append(comment);}
   const dl=document.createElement("a");dl.className="download";dl.title="写真を保存";dl.setAttribute("aria-label","写真を保存");dl.textContent="↓";dl.href="/api/photos/"+encodeURIComponent(p.id)+"/file";dl.setAttribute("download","");
   info.append(meta,dl);card.append(art,info);grid.append(card);
