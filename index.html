@@ -839,7 +839,7 @@ body.login-state #screen-upload { display: none !important; }
       </section>
 
       <section class="screen" id="screen-gallery" hidden>
-        <div class="heading-row"><div><div class="eyebrow">Captured moments</div><h1>Photo gallery.</h1><p class="lead">小さな瞬間も、大切な思い出。気に入った写真をオリジナル画質で保存できます。</p></div><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="secondary" id="backfill-capture-times" type="button" hidden>既存写真の撮影日時を補完</button><button class="primary" data-go="upload">＋ UPLOAD PHOTOS</button></div></div>
+        <div class="heading-row"><div><div class="eyebrow">Captured moments</div><h1>Photo gallery.</h1><p class="lead">小さな瞬間も、大切な思い出。気に入った写真をオリジナル画質で保存できます。</p></div><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="secondary" id="backfill-capture-times" type="button" hidden>既存写真の撮影日時を補完</button><button class="secondary" id="backup-photos-zip" type="button" hidden>写真をZIPでバックアップ</button><button class="primary" data-go="upload">＋ UPLOAD PHOTOS</button></div></div>
         <div class="gallery-toolbar"><span class="pill" id="gallery-total">00 MEMORIES</span><input class="search" id="search" placeholder="ニックネーム・コメントで検索"></div>
         <div class="gallery-tabs" role="tablist" aria-label="写真の投稿者"><button type="button" class="gallery-tab active" data-gallery-role="GUEST_SHARED">みんなの写真</button><button type="button" class="gallery-tab" data-gallery-role="CAMERAMAN">カメラマンの写真</button></div>
         <div class="photo-grid" id="photo-grid"></div>
@@ -913,6 +913,7 @@ function setSignedIn(user){
  document.getElementById("upload-nickname").value=currentUser;
   document.getElementById("upload-nickname-field").hidden=user.role!=="GUEST_SHARED";
  document.getElementById("backfill-capture-times").hidden=user.role!=="ADMIN";
+  document.getElementById("backup-photos-zip").hidden=user.role!=="ADMIN";
 }
 async function checkSession(){
  try{
@@ -999,6 +1000,16 @@ function renderGallery(){
 }
 document.querySelectorAll("[data-gallery-role]").forEach(tab=>tab.addEventListener("click",()=>{activeGalleryRole=tab.dataset.galleryRole;galleryPage=1;document.querySelectorAll("[data-gallery-role]").forEach(t=>t.classList.toggle("active",t===tab));renderGallery();}));
 document.getElementById("search").addEventListener("input",()=>{galleryPage=1;renderGallery();});
+
+document.getElementById("backup-photos-zip").addEventListener("click",()=>{
+ const button=document.getElementById("backup-photos-zip");
+ if(!confirm("ゲスト写真・カメラマン写真を、元画質のまま1つのZIPにまとめてダウンロードします。写真データは変更・削除されません。開始しますか？"))return;
+ button.disabled=true;button.textContent="ZIPを準備しています…";
+ const link=document.createElement("a");link.href="/api/photos/backup-zip";link.download="wedding-photo-backup.zip";document.body.append(link);link.click();link.remove();
+ toast("ZIPのダウンロードを開始しました。完了まで画面を閉じずにお待ちください。");
+ setTimeout(()=>{button.disabled=false;button.textContent="写真をZIPでバックアップ";},10000);
+});
+
 document.getElementById("backfill-capture-times").addEventListener("click",async()=>{
  const button=document.getElementById("backfill-capture-times");
  if(!confirm("既存のカメラマン写真の撮影日時を確認します。写真データ自体は変更しません。実行しますか？"))return;
